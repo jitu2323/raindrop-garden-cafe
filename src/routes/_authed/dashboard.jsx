@@ -1,24 +1,24 @@
 import { useState } from "react";
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, LogOut } from "lucide-react";
-import { listReservations, updateReservationStatus } from "@/lib/server-fns";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import ReservationsTable from "@/components/dashboard/ReservationsTable";
 
 export const Route = createFileRoute("/_authed/dashboard")({
   ssr: false,
-  loader: () => listReservations(),
   head: () => ({ meta: [{ title: "Bookings · Raindrop Garden Cafe" }] }),
   component: DashboardPage,
 });
 
 function DashboardPage() {
-  const reservations = Route.useLoaderData();
   const { user, logout } = useAuth();
-  const router = useRouter();
-  const updateStatus = useServerFn(updateReservationStatus);
+  const { data: reservations = [], isLoading, error: loadError, refetch } = useQuery({
+    queryKey: ["dashboard", "reservations"],
+    queryFn: () => base44.entities.Reservation.list("-created_date", 200),
+  });
   const [pendingId, setPendingId] = useState(null);
   const [error, setError] = useState("");
 
@@ -26,8 +26,8 @@ function DashboardPage() {
     setPendingId(id);
     setError("");
     try {
-      await updateStatus({ data: { id, status } });
-      await router.invalidate();
+      await base44.entities.Reservation.update(id, { status });
+      await refetch();
     } catch {
       setError("That request could not be updated. Only the cafe admin can change bookings.");
     } finally {
@@ -82,7 +82,9 @@ function DashboardPage() {
           <DashboardStats reservations={reservations} />
         </div>
 
+        {loadError && <p className="mt-6 text-sm text-destructive">Could not load bookings. Please refresh and try again.</p>}
         {error && <p className="mt-6 text-sm text-destructive">{error}</p>}
+        {isLoading && <p className="mt-6 text-sm text-muted-foreground">Loading table requests…</p>}
 
         <div className="mt-8">
           <ReservationsTable

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Check, Loader2 } from "lucide-react";
-import { createReservation } from "@/lib/server-fns";
+import { base44 } from "@/api/base44Client";
+import { CAFE } from "./cafe";
 
 const TIMES = [
   "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM",
@@ -36,20 +36,29 @@ const EMPTY = {
 };
 
 export default function ReserveForm() {
-  const submitReservation = useServerFn(createReservation);
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
 
   const update = (key) => (event) => setForm((prev) => ({ ...prev, [key]: event.target.value }));
+  const whatsappMessage = [
+    "Hello Raindrop Garden Cafe, I would like to request a table.",
+    `Name: ${form.guest_name}`,
+    `Phone: ${form.phone}`,
+    `Date: ${form.date}`,
+    `Time: ${form.time}`,
+    `Guests: ${form.party_size}`,
+    form.email ? `Email: ${form.email}` : "",
+    form.notes ? `Notes: ${form.notes}` : "",
+  ].filter(Boolean).join("\\n");
+  const whatsappUrl = `https://wa.me/${CAFE.phones[0]}?text=${encodeURIComponent(whatsappMessage)}`;
 
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
     setStatus("sending");
     try {
-      await submitReservation({
-        data: {
+      await base44.entities.Reservation.create({
           guest_name: form.guest_name,
           phone: form.phone,
           email: form.email,
@@ -57,12 +66,12 @@ export default function ReserveForm() {
           time: form.time,
           party_size: Number(form.party_size),
           notes: form.notes,
-        },
-      });
+          status: "new",
+        });
       setStatus("done");
     } catch {
       setStatus("idle");
-      setError("The request did not go through. Please call the cafe on 01713 313171.");
+      setError("The online request could not be saved. You can send the same details through WhatsApp or call the cafe.");
     }
   }
 
@@ -177,7 +186,14 @@ export default function ReserveForm() {
         </label>
       </div>
 
-      {error && <p className="mt-5 text-sm text-destructive">{error}</p>}
+      {error && (
+        <div className="mt-5 space-y-3 text-sm text-destructive">
+          <p>{error}</p>
+          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-ghost w-full">
+            Send details via WhatsApp
+          </a>
+        </div>
+      )}
 
       <button type="submit" disabled={status === "sending"} className="btn-primary mt-7 w-full disabled:opacity-60">
         {status === "sending" ? (
