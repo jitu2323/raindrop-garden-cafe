@@ -50,8 +50,9 @@ export default function ReserveForm() {
     `Guests: ${form.party_size}`,
     form.email ? `Email: ${form.email}` : "",
     form.notes ? `Notes: ${form.notes}` : "",
-  ].filter(Boolean).join("\\n");
-  const whatsappUrl = `https://wa.me/${CAFE.phones[0]}?text=${encodeURIComponent(whatsappMessage)}`;
+  ].filter(Boolean).join("\n");
+  const whatsappPhone = CAFE.phones[0].replace(/\\D/g, "").replace(/^0/, "880");
+  const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(whatsappMessage)}`;
 
   async function handleSubmit(event) {
     event.preventDefault();
