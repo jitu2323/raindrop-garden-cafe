@@ -93,6 +93,9 @@
     "unenv": "^2.0.0-rc.24"
   },
   "overrides": {
-    "undici": "7.30.1"
+    "undici": "7.30.1",
+    "quill-delta": {
+      "lodash.isequal": "npm:fast-deep-equal@^3.1.3"
+    }
   }
 }
