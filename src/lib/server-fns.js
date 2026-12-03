@@ -17,7 +17,7 @@ const reservationSchema = z.object({
   guest_name: z.string().trim().min(1).max(80),
   phone: z.string().trim().regex(/^(?:01\d{9}|\+8801\d{9})$/, "Enter a valid Bangladesh mobile number."),
   email: z.string().trim().max(120).optional(),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => value >= dhakaToday(), "Reservation date cannot be in the past."),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => Number.isFinite(Date.parse(value)) && value >= dhakaToday(), "Reservation date cannot be in the past."),
   time: z.string().trim().min(3).max(12),
   party_size: z.number().int().min(1).max(12),
   notes: z.string().trim().max(500).optional(),
@@ -46,7 +46,12 @@ export const createReservation = createServerFn({ method: "POST" })
 
 export const listReservations = createServerFn({ method: "GET" })
   .middleware([requireUser])
-  .handler(({ context }) => context.getBase44().entities.Reservation.list("-created_date", 200));
+  .handler(({ context }) => {
+    if (context.user.role !== "admin") {
+      throw new Error("Only cafe administrators can view reservations.");
+    }
+    return context.getBase44().entities.Reservation.list("-created_date", 200);
+  });
 
 export const updateReservationStatus = createServerFn({ method: "POST" })
   .middleware([requireUser])
