@@ -26,12 +26,6 @@ function validBangladeshMobile(value) {
   if (digits.startsWith("880")) digits = `0${digits.slice(3)}`;
   return /^01[3-9]\d{8}$/.test(digits);
 }
-function formatDate(value) {
-  const date = new Date(`${value}T12:00:00`);
-  if (!value || Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-}
-
 export default function ReserveForm() {
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState("idle");
