@@ -23,5 +23,10 @@ export const BUSINESS = {
   descriptor: "Garden Cafe",
   facebook: "https://www.facebook.com/p/Raindrop-Garden-Cafe-100064932544279/",
   instagram: "https://www.instagram.com/raindropgardencafe/",
+  mapQuery: "Raindrop Garden Cafe Purbachal Sector 1 Dhaka",
+  // FILL IN
+  BUILDER_NAME: "TaskMint Labs",
+  // FILL IN
+  BUILDER_NUMBER: "",
   maps: "https://www.google.com/maps/search/?api=1&query=Raindrop+Garden+Cafe+Purbachal+Sector+1+Dhaka",
 } as const;
