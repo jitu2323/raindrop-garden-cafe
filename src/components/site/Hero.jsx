@@ -47,7 +47,7 @@ export default function Hero() {
               Garden-side conversations, warm evening lights and a table waiting for your people at Raindrop Garden Cafe, Purbachal.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <span className="chip border-[#F2D58A]/50 bg-[rgba(5,12,10,0.88)] text-[#F2D58A]"><Clock className="h-3 w-3" />{CAFE.hoursShort}</span>
+              <span className="chip border-[#F2D58A]/50 bg-[rgba(5,12,10,0.88)] text-[#F2D58A]"><Clock className="h-3 w-3" />Hours · please confirm: {CAFE.hoursShort}</span>
               <span className="chip border-[#F2D58A]/50 bg-[rgba(5,12,10,0.88)] text-[#F2D58A]"><MapPin className="h-3 w-3" />Purbachal, Dhaka</span>
               <span className="chip border-[#F2D58A]/50 bg-[rgba(5,12,10,0.88)] text-[#F2D58A]">Garden dining</span>
             </div>
@@ -79,8 +79,8 @@ export default function Hero() {
               <h2 className="mt-7 font-display text-3xl font-light leading-tight">Make tonight a little more <span className="italic text-primary">special.</span></h2>
               <div className="gold-line my-6" />
               <div className="space-y-5 text-sm">
-                <p className="flex items-start gap-3 text-muted-foreground"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{CAFE.hours}</p>
-                <p className="flex items-start gap-3 text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{CAFE.addressLine1}, {CAFE.addressLine2}</p>
+                <p className="flex items-start gap-3 text-muted-foreground"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span><span className="block text-[0.58rem] uppercase tracking-wider text-primary">Hours · please confirm</span>{CAFE.hours}</span></p>
+                <p className="flex items-start gap-3 text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span><span className="block text-[0.58rem] uppercase tracking-wider text-primary">Sample address · confirm with cafe</span>{CAFE.addressLine1}, {CAFE.addressLine2}</span></p>
                 <a href={"tel:" + CAFE.phones[0]} className="flex items-start gap-3 text-muted-foreground hover:text-primary"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{CAFE.phoneDisplay[0]}</a>
               </div>
               <Link to="/" hash="reserve" className="btn-primary mt-8 w-full"><CalendarDays className="h-4 w-4" />Request a table</Link>
