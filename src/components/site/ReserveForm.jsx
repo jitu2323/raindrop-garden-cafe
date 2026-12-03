@@ -34,8 +34,10 @@ export default function ReserveForm() {
     event.preventDefault();
     setError("");
     const digits = form.phone.replace(/\D/g, "");
-    if (digits.length < 10 || digits.length > 14) { setError("Please enter a valid phone number so the cafe can confirm your request."); return; }
-    if (form.date < localDateValue()) { setError("Please choose today or a future date."); return; }
+    if (form.guest_name.trim().length < 2) { setError("Please enter your full name (at least 2 characters)."); return; }
+    if (digits.length < 10 || digits.length > 14) { setError("Please enter a valid phone number using 10 to 14 digits."); return; }
+    if (!form.date || form.date < localDateValue()) { setError("Please choose today or a future date."); return; }
+    if (!form.time) { setError("Please select a reservation time."); return; }
     setStatus("sending");
     try {
       await base44.entities.Reservation.create({ guest_name: form.guest_name.trim(), phone: form.phone.trim(), email: form.email.trim(), date: form.date, time: form.time, party_size: Number(form.party_size), notes: form.notes.trim(), status: "new" });
