@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
-import { CAFE } from "./cafe";
+import { createReservation } from "@/lib/server-fns";
 
 const TIMES = ["12:00 PM","12:30 PM","1:00 PM","1:30 PM","2:00 PM","2:30 PM","3:00 PM","3:30 PM","4:00 PM","4:30 PM","5:00 PM","5:30 PM","6:00 PM","6:30 PM","7:00 PM","7:30 PM","8:00 PM","8:30 PM","9:00 PM","9:30 PM","10:00 PM","10:30 PM","11:00 PM","11:30 PM"];
 const SIZES = Array.from({length:12},(_,i)=>i+1);
@@ -19,8 +18,7 @@ const COPY = {
 function todayLocal(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
 function validPhone(value){
  const raw=value.trim();
- if(/^\+8801\d{9}$/.test(raw)) return true;
- return /^01\d{9}$/.test(raw);
+ return /^01\d{9}$/.test(raw) || /^\+8801\d{9}$/.test(raw);
 }
 export default function ReserveForm(){
  const [form,setForm]=useState(EMPTY),[status,setStatus]=useState("idle"),[errors,setErrors]=useState({}),[today,setToday]=useState(""),[language,setLanguage]=useState("en");
@@ -43,14 +41,13 @@ export default function ReserveForm(){
  };
  async function handleSubmit(event){
   event.preventDefault();
-  if(form.website)return;
   if(!validate())return;
   setStatus("sending");
   try{
-   await base44.entities.Reservation.create({
+   await createReservation({
     guest_name:form.guest_name.trim(),phone:form.phone.trim(),email:form.email.trim(),
     date:form.date,time:form.time,party_size:Number(form.party_size),
-    notes:form.notes.trim(),status:"new",
+    notes:form.notes.trim(),website:form.website,
    });
    setStatus("done");
   }catch{
@@ -58,12 +55,12 @@ export default function ReserveForm(){
   }
  }
  if(status==="done")return <div className="royal-panel p-8 md:p-10" role="status"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="h-5 w-5"/></span><h3 className="mt-6 font-display text-2xl">{t("success")}</h3></div>;
- const required=language==="bn"?"*":"*";
+ const required="*";
  const label=(en,bn)=><>{language==="bn"?bn:en} <span aria-hidden="true" className="text-primary">{required}</span></>;
  const error=(key)=>(errors[key]?<p className="mt-1.5 text-xs text-destructive" role="alert">{errors[key]}</p>:null);
  return <form onSubmit={handleSubmit} noValidate className="royal-panel p-6 md:p-9">
   <div className="mb-7"><p className="eyebrow">{language==="bn"?"আপনার সন্ধ্যা শুরু হোক এখানে":"Your evening starts here"}</p><p className="mt-3 text-sm text-muted-foreground">{language==="bn"?"টেবিলের অনুরোধ পাঠান। ক্যাফের টিম প্রাপ্যতা নিশ্চিত করবে।":"Send a table request. The cafe team will confirm availability."}</p></div>
-  <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"><input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={update("website")}/></div>
+  <div aria-hidden="true" className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden"><input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={update("website")}/></div>
   <div className="grid gap-5 sm:grid-cols-2">
    <label className="sm:col-span-2"><span className="text-[0.68rem] text-primary">{label("Full name","পুরো নাম")}</span><input required minLength={1} maxLength={80} autoComplete="name" value={form.guest_name} onChange={update("guest_name")} placeholder={language==="bn"?"আপনার পুরো নাম":"Your full name"} className={fieldClass}/>{error("guest_name")}</label>
    <label><span className="text-[0.68rem] text-primary">{label("Phone","ফোন নম্বর")}</span><input required type="tel" autoComplete="tel" maxLength={18} value={form.phone} onChange={update("phone")} placeholder="01XXXXXXXXX / +8801XXXXXXXXX" className={fieldClass}/>{error("phone")}</label>
