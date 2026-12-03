@@ -16,10 +16,12 @@ export const CAFE = {
   whatsapp: "8801713313171",
 };
 
-// Publicly listed Raindrop Garden Cafe photos. Owner approval/licensing should be confirmed before production use.
+// Photographs publicly listed for Raindrop Garden Cafe.
+// Confirm image rights with the cafe before production/commercial reuse.
 export const IMAGES = {
-  hero: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/cover/20252-raindrop-garden-cafe-cover.jpg",
-  garden: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/cover/20252-raindrop-garden-cafe-cover.jpg",
+  hero: "https://www.moumachi.com.bd/images/listings/40781/business/20252-raindrop-garden-cafe-cover.jpg",
+  garden: "https://www.moumachi.com.bd/images/listings/40781/business/20252-raindrop-garden-cafe-cover.jpg",
   food: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/original/20252-10783_raindrop-garden-cafe-food.png",
+  banquet: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/original/20252-10784_raindrop-garden-cafe-sitting.png",
   logo: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/logo/20252-raindrop-garden-cafe-logo.jpg",
 };
