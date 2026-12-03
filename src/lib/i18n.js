@@ -43,7 +43,7 @@ function translateNode(node, language) {
   const raw = node.nodeValue ?? ""; const trimmed = raw.trim(); if (!trimmed) return;
   const dict = language === "bn" ? EN_TO_BN : BN_TO_EN;
   const translated = dict.get(trimmed); if (!translated) return;
-  const leading = raw.match(/^\\s*/)?.[0] ?? ""; const trailing = raw.match(/\\s*$/)?.[0] ?? "";
+  const leading = raw.slice(0, raw.length - raw.trimStart().length); const trailing = raw.slice(raw.trimEnd().length);
   node.nodeValue = leading + translated + trailing;
 }
 export function applyLanguage(language, root = document.body) {
