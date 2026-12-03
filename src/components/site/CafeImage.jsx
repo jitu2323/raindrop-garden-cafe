@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { CAFE_IMAGE_PATHS, CAFE_IMAGE_PLACEHOLDER } from "../../../lib/images.ts";
 
 const DETAILS = {
-  hero: ["Raindrop Garden Cafe garden photo", 145],
+  hero: ["Illustrative garden cafe hero background", 145],
   about: ["Raindrop Garden Cafe outdoor setting photo", 125],
   food: ["Raindrop Garden Cafe food photo", 165],
   "gallery-1": ["Raindrop Garden Cafe garden gallery photo", 110],
@@ -24,7 +24,8 @@ export default function CafeImage({ slot, className = "", priority = false }) {
     return () => window.removeEventListener("raindrop-language-change", read);
   }, []);
   const [alt, angle] = DETAILS[slot] || ["Raindrop Garden Cafe photo", 145];
-  const src = failed ? CAFE_IMAGE_PLACEHOLDER : CAFE_IMAGE_PATHS[slot];
+  const HERO_BACKGROUND = "https://media.base44.com/images/public/6b0f20c66600bd0862e7271c/eeedf4eca683b475ab4af9c8f494cbfa_generated_image.png";
+  const src = failed ? CAFE_IMAGE_PLACEHOLDER : slot === "hero" ? HERO_BACKGROUND : CAFE_IMAGE_PATHS[slot];
   return (
     <div className={`relative h-full w-full overflow-hidden ${className}`} style={{ backgroundImage: `linear-gradient(${angle}deg, #123c2c 0%, #527b64 54%, #a6bba2 100%)` }}>
       <img
