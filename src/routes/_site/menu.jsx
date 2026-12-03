@@ -1,149 +1,59 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Info } from "lucide-react";
+import { ArrowUpRight, Info, Search, QrCode, Printer } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import TiltCard from "@/components/site/TiltCard";
 import { MENU_SAMPLE } from "@/components/site/menuData";
 import { CAFE, IMAGES } from "@/components/site/cafe";
 
-const CATEGORY_IMAGES = {
-  platters: IMAGES.platter,
-  burgers: IMAGES.burger,
-  pasta: IMAGES.pasta,
-  shakes: IMAGES.shake,
-};
-
+const CATEGORY_IMAGES = { platters: IMAGES.platter, burgers: IMAGES.burger, pasta: IMAGES.pasta, shakes: IMAGES.shake };
 export const Route = createFileRoute("/_site/menu")({
-  head: () => ({
-    meta: [
-      { title: "Menu · Raindrop Garden Cafe, Purbachal" },
-      {
-        name: "description",
-        content:
-          "A sample multi-cuisine menu for Raindrop Garden Cafe in Purbachal Sector 1, Dhaka: small plates, charcoal grill, rice and curry, sweets and sips.",
-      },
-    ],
-  }),
+  head: () => ({ meta: [{ title: "Menu · Raindrop Garden Cafe, Purbachal" }, { name: "description", content: "Explore the sample menu concept for Raindrop Garden Cafe in Purbachal, Dhaka." }] }),
   component: MenuPage,
 });
 
 function MenuPage() {
   const [active, setActive] = useState(MENU_SAMPLE[0].id);
+  const [search, setSearch] = useState("");
+  const [menuUrl, setMenuUrl] = useState("");
   const category = MENU_SAMPLE.find((item) => item.id === active) ?? MENU_SAMPLE[0];
+  const filtered = useMemo(() => category.items.filter((item) => `${item.name} ${item.description}`.toLowerCase().includes(search.toLowerCase())), [category, search]);
+  useEffect(() => { setMenuUrl(`${window.location.origin}/qr-menu`); }, []);
 
   return (
     <div className="pb-24 pt-32 md:pt-36">
       <section className="mx-auto max-w-7xl px-6 md:px-10">
         <p className="eyebrow">The Table</p>
         <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h1 className="max-w-3xl font-display text-[clamp(2.6rem,6vw,4.8rem)] font-light leading-[0.96] tracking-tight">
-            The full <span className="italic text-royal">menu</span>
-          </h1>
-          <div className="flex max-w-sm items-start gap-3 rounded-2xl border border-primary/15 bg-card/50 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-            <p>
-              Illustrative dishes for this concept preview. The cafe sets its own final menu and prices,
-              which are not published here.
-            </p>
-          </div>
+          <h1 className="max-w-3xl font-display text-[clamp(2.6rem,6vw,4.8rem)] font-light leading-[0.96] tracking-tight">A menu made for <span className="italic text-royal">sharing.</span></h1>
+          <div className="flex max-w-sm items-start gap-3 rounded-2xl border border-primary/15 bg-card/50 px-4 py-3 text-xs leading-relaxed text-muted-foreground"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" /><p>Sample menu for this website concept. The cafe owner must confirm dishes, ingredients, allergens and prices before publication.</p></div>
         </div>
-        <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
-          Four courses across the evening, served from noon until midnight. {CAFE.hoursShort} daily.
-        </p>
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">Browse the sample categories, find a favourite and send a table request for your visit.</p>
       </section>
 
-      <div className="sticky top-20 z-30 mt-12 border-y border-primary/15 bg-background/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-6 py-4 md:px-10">
-          {MENU_SAMPLE.map((item) => {
-            const isActive = item.id === category.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActive(item.id)}
-                className={`shrink-0 rounded-full border px-5 py-2.5 text-[0.62rem] uppercase tracking-[0.24em] transition-all duration-300 ${
-                  isActive
-                    ? "border-primary/70 bg-primary/15 text-primary"
-                    : "border-transparent text-muted-foreground hover:border-primary/25 hover:text-foreground"
-                }`}
-              >
-                {item.title}
-              </button>
-            );
-          })}
-        </div>
+      <div className="sticky top-20 z-30 mt-12 border-y border-primary/15 bg-background/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-6 py-4 md:px-10">{MENU_SAMPLE.map((item) => <button key={item.id} type="button" onClick={() => setActive(item.id)} className={`shrink-0 rounded-full border px-5 py-2.5 text-[0.62rem] uppercase tracking-[0.2em] transition-all ${item.id === category.id ? "border-primary/70 bg-primary/15 text-primary" : "border-transparent text-muted-foreground hover:border-primary/25 hover:text-foreground"}`}>{item.title}</button>)}</div>
       </div>
 
-      <section className="mx-auto mt-14 max-w-7xl px-6 md:px-10">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={category.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="grid gap-10 md:grid-cols-[0.82fr_1.18fr] md:gap-16"
-          >
-            <TiltCard intensity={7}>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-primary/25 shadow-[0_50px_100px_-60px_hsl(var(--primary)/0.65)]">
-                <Image
-                  src={CATEGORY_IMAGES[category.id]}
-                  alt={category.title}
-                  className="block h-full w-full"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-7">
-                  <p className="font-display text-3xl">{category.title}</p>
-                  <p className="mt-1 text-[0.58rem] uppercase tracking-[0.26em] text-muted-foreground">
-                    {category.note}
-                  </p>
-                </div>
-              </div>
-            </TiltCard>
+      <section className="mx-auto mt-12 max-w-7xl px-6 md:px-10">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div><p className="eyebrow">{category.note}</p><h2 className="mt-3 font-display text-3xl">{category.title}</h2></div>
+          <label className="relative block w-full sm:max-w-xs"><Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search this category" className="field pl-11" /></label>
+        </div>
+        <AnimatePresence mode="wait"><motion.div key={category.id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }} className="grid gap-9 md:grid-cols-[0.82fr_1.18fr] md:gap-14">
+          <TiltCard intensity={6}><div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-primary/25"><Image src={CATEGORY_IMAGES[category.id]} alt={`Illustrative ${category.title} food photography`} className="block h-full w-full" /><div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" /><div className="absolute inset-x-0 bottom-0 p-7"><p className="font-display text-3xl">{category.title}</p><p className="mt-1 text-[0.58rem] uppercase tracking-[0.26em] text-muted-foreground">Illustrative food imagery</p></div></div></TiltCard>
+          <div className="divide-y divide-primary/12">{filtered.length ? filtered.map((item, index) => <motion.article key={item.name} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.04 }} className="py-6 first:pt-0"><div className="flex items-start justify-between gap-4"><div><h3 className="font-display text-2xl leading-tight">{item.name}</h3><p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">{item.description}</p></div><span className="font-royal text-xs text-primary/70">{String(index + 1).padStart(2, "0")}</span></div></motion.article>) : <p className="py-10 text-muted-foreground">No sample dishes match that search.</p>}</div>
+        </motion.div></AnimatePresence>
+      </section>
 
-            <ul className="divide-y divide-primary/12">
-              {category.items.map((item, index) => (
-                <motion.li
-                  key={item.name}
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.06 }}
-                  className="flex gap-5 py-6 first:pt-0"
-                >
-                  <span className="font-royal text-[0.6rem] text-primary/70">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h2 className="font-display text-2xl leading-tight">{item.name}</h2>
-                    <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </p>
-                  </div>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-        </AnimatePresence>
-
-        <div className="royal-panel mt-20 flex flex-col items-start justify-between gap-6 p-8 md:flex-row md:items-center md:p-12">
-          <div>
-            <p className="eyebrow">Hungry yet?</p>
-            <h2 className="mt-4 font-display text-3xl font-light md:text-4xl">
-              Keep a table for the <span className="italic text-primary">evening</span>.
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/" hash="reserve" className="btn-primary">
-              Reserve a table
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <a href={`tel:${CAFE.phones[0]}`} className="btn-ghost">
-              Call {CAFE.phoneDisplay[0]}
-            </a>
-          </div>
+      <section className="mx-auto mt-20 max-w-7xl px-6 md:px-10">
+        <div className="royal-panel grid gap-8 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+          <div><p className="eyebrow">Scan · Browse · Enjoy</p><h2 className="mt-4 font-display text-3xl">Take the menu to every table.</h2><p className="mt-2 max-w-xl text-sm text-muted-foreground">A QR-ready digital menu page for table cards. Print the QR code after the final website domain is connected.</p><div className="mt-6 flex flex-wrap gap-3"><Link to="/qr-menu" className="btn-primary"><QrCode className="h-4 w-4" /> Open QR menu</Link><Link to="/" hash="reserve" className="btn-ghost">Reserve a table <ArrowUpRight className="h-4 w-4" /></Link></div></div>
+          <div className="hidden rounded-2xl border border-primary/20 bg-white p-3 sm:block">{menuUrl && <img src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(menuUrl)}`} alt="QR code for the digital menu" className="h-36 w-36" />}<p className="mt-2 text-center text-[0.55rem] uppercase tracking-widest text-slate-700">Digital menu</p><button type="button" onClick={() => window.print()} className="mt-2 flex w-full items-center justify-center gap-1 text-xs text-slate-700 print:hidden"><Printer className="h-3 w-3" /> Print page</button></div>
         </div>
       </section>
+      <p className="mx-auto mt-8 max-w-7xl px-6 text-xs text-muted-foreground md:px-10">Listed opening hours and contact information should be reconfirmed by the cafe. Prices are intentionally omitted until the owner supplies the approved menu.</p>
     </div>
   );
 }
