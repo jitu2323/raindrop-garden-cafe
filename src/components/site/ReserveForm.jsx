@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Loader2, MessageCircle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { CAFE } from "./cafe";
@@ -8,7 +8,11 @@ const SIZES = Array.from({ length: 12 }, (_, index) => index + 1);
 const EMPTY = { guest_name: "", phone: "", email: "", date: "", time: "", party_size: "2", notes: "" };
 const fieldClass = "field [color-scheme:dark]";
 const labelClass = "text-[0.58rem] uppercase tracking-[0.3em] text-primary/80";
-const today = new Date().toLocaleDateString("en-CA");
+
+function localDateValue() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
 
 function formatDate(value) {
   const date = new Date(`${value}T12:00:00`);
@@ -20,6 +24,8 @@ export default function ReserveForm() {
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const [today, setToday] = useState("");
+  useEffect(() => { setToday(localDateValue()); }, []);
   const update = (key) => (event) => setForm((prev) => ({ ...prev, [key]: event.target.value }));
   const whatsappMessage = ["Hello Raindrop Garden Cafe, I would like to request a table.", `Name: ${form.guest_name}`, `Phone: ${form.phone}`, `Date: ${form.date}`, `Time: ${form.time}`, `Guests: ${form.party_size}`, form.email ? `Email: ${form.email}` : "", form.notes ? `Notes: ${form.notes}` : ""].filter(Boolean).join("\n");
   const whatsappUrl = `https://wa.me/${CAFE.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
@@ -29,7 +35,7 @@ export default function ReserveForm() {
     setError("");
     const digits = form.phone.replace(/\D/g, "");
     if (digits.length < 10 || digits.length > 14) { setError("Please enter a valid phone number so the cafe can confirm your request."); return; }
-    if (form.date < today) { setError("Please choose today or a future date."); return; }
+    if (form.date < localDateValue()) { setError("Please choose today or a future date."); return; }
     setStatus("sending");
     try {
       await base44.entities.Reservation.create({ guest_name: form.guest_name.trim(), phone: form.phone.trim(), email: form.email.trim(), date: form.date, time: form.time, party_size: Number(form.party_size), notes: form.notes.trim(), status: "new" });
@@ -55,9 +61,9 @@ export default function ReserveForm() {
       <div className="mb-7"><p className="eyebrow">Your evening starts here</p><p className="mt-3 text-sm text-muted-foreground">Send a table request in under a minute. The cafe team will confirm availability.</p></div>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="sm:col-span-2"><span className={labelClass}>Full name</span><input required minLength={2} maxLength={80} autoComplete="name" value={form.guest_name} onChange={update("guest_name")} placeholder="Your full name" className={`mt-2 ${fieldClass}`} /></label>
-        <label><span className={labelClass}>Phone</span><input required type="tel" autoComplete="tel" minLength={10} value={form.phone} onChange={update("phone")} placeholder="01XXXXXXXXX" className={`mt-2 ${fieldClass}`} /></label>
-        <label><span className={labelClass}>Email · optional</span><input type="email" autoComplete="email" value={form.email} onChange={update("email")} placeholder="you@example.com" className={`mt-2 ${fieldClass}`} /></label>
-        <label><span className={labelClass}>Date</span><input required type="date" min={today} value={form.date} onChange={update("date")} className={`mt-2 ${fieldClass}`} /></label>
+        <label><span className={labelClass}>Phone</span><input required type="tel" autoComplete="tel" minLength={10} maxLength={18} value={form.phone} onChange={update("phone")} placeholder="01XXXXXXXXX" className={`mt-2 ${fieldClass}`} /></label>
+        <label><span className={labelClass}>Email · optional</span><input type="email" autoComplete="email" maxLength={120} value={form.email} onChange={update("email")} placeholder="you@example.com" className={`mt-2 ${fieldClass}`} /></label>
+        <label><span className={labelClass}>Date</span><input required type="date" min={today || undefined} value={form.date} onChange={update("date")} className={`mt-2 ${fieldClass}`} /></label>
         <label><span className={labelClass}>Time</span><select required value={form.time} onChange={update("time")} className={`mt-2 ${fieldClass}`}><option value="">Select a time</option>{TIMES.map((time) => <option key={time} value={time}>{time}</option>)}</select></label>
         <label><span className={labelClass}>Guests</span><select value={form.party_size} onChange={update("party_size")} className={`mt-2 ${fieldClass}`}>{SIZES.map((size) => <option key={size} value={size}>{size} {size === 1 ? "guest" : "guests"}</option>)}</select></label>
         <label className="sm:col-span-2"><span className={labelClass}>Special request · optional</span><textarea rows={3} maxLength={500} value={form.notes} onChange={update("notes")} placeholder="Birthday, garden seating, accessibility needs..." className={`mt-2 ${fieldClass} resize-none`} /></label>
