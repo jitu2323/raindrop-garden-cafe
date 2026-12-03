@@ -5,7 +5,7 @@ import { ArrowUpRight, Info, Search, QrCode, Printer } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import TiltCard from "@/components/site/TiltCard";
 import { MENU_SAMPLE } from "@/components/site/menuData";
-import { CAFE, IMAGES } from "@/components/site/cafe";
+import { IMAGES } from "@/components/site/cafe";
 
 export const Route = createFileRoute("/_site/menu")({
   head: () => ({ meta: [{ title: "Menu preview · Raindrop Garden Cafe, Purbachal" }, { name: "description", content: "Explore publicly mentioned dish references for Raindrop Garden Cafe. Confirm the current menu with the cafe." }] }),
