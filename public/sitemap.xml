@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://raindrop-garden-cafe-demo.vercel.app/</loc></url>
-  <url><loc>https://raindrop-garden-cafe-demo.vercel.app/menu</loc></url>
-  <url><loc>https://raindrop-garden-cafe-demo.vercel.app/events</loc></url>
-  <url><loc>https://raindrop-garden-cafe-demo.vercel.app/qr-menu</loc></url>
+  <url><loc>https://raindrop-garden-cafe.pages.dev/</loc></url>
+  <url><loc>https://raindrop-garden-cafe.pages.dev/menu</loc></url>
+  <url><loc>https://raindrop-garden-cafe.pages.dev/events</loc></url>
+  <url><loc>https://raindrop-garden-cafe.pages.dev/qr-menu</loc></url>
 </urlset>
