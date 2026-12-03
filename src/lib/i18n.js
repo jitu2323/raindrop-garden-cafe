@@ -524,6 +524,12 @@ Object.assign(PAIRS, {
   "Secondary phone · please confirm": "দ্বিতীয় ফোন নম্বর · অনুগ্রহ করে নিশ্চিত করুন",
 });
 
+
+Object.assign(PAIRS, {
+  "Sample location · confirm with cafe": "নমুনা অবস্থান · ক্যাফেতে নিশ্চিত করুন",
+  "On the 300ft road, near the Purbachal cricket stadium": "৩০০ ফিট সড়কে, পূর্বাচল ক্রিকেট স্টেডিয়ামের কাছে",
+});
+
 const EN_TO_BN = new Map(Object.entries(PAIRS));
 const BN_TO_EN = new Map(Object.entries(PAIRS).map(([en,bn])=>[bn,en]));
 let currentLanguage = "en";
