@@ -85,11 +85,13 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     background-color: hsl(var(--background));
   }
 
   body {
     @apply bg-background text-foreground font-body;
+    max-width: 100%;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     background-image:
@@ -99,6 +101,8 @@
     background-attachment: fixed;
     background-repeat: no-repeat;
   }
+
+  img, iframe, video, svg { max-width: 100%; }
 
   ::selection {
     background: hsl(var(--primary));
