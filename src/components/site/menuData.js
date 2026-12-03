@@ -1,58 +1,51 @@
-// Illustrative dishes for the concept preview, built around the cafe's real
-// menu style (platters, burgers, pasta, shakes and coffee).
-// No prices are published here: the cafe sets its own menu and pricing.
+// Publicly mentioned dishes only — compiled from publicly visible cafe posts and diner references.
+// This is NOT the cafe's verified current menu. Confirm availability, exact names, ingredients and prices with the owner.
 export const MENU_SAMPLE = [
   {
     id: "platters",
-    title: "Starters & Platters",
-    note: "Made for the whole table",
+    title: "Platters & Starters",
+    note: "Dishes mentioned in public posts",
     items: [
-      {
-        name: "Raindrop Chicken Platter",
-        description: "Grilled chicken, barbecue wings, fries, nachos and two dips on one board.",
-      },
-      { name: "BBQ Chicken Wings", description: "Sticky barbecue glaze, sesame, cooling ranch dip." },
-      { name: "Loaded Nachos", description: "Corn chips, cheese sauce, salsa, jalapeño, sour cream." },
-      { name: "Crispy French Fries", description: "Hand-cut fries, sea salt, garlic mayo." },
+      { name: "Thai Platter", description: "A platter item named in a public cafe visit video. Current contents and availability need owner confirmation." },
+      { name: "Argentina Platter", description: "A World Cup event platter publicly promoted by the cafe in July 2026." },
+      { name: "Spain Platter", description: "A World Cup event platter publicly promoted by the cafe in July 2026." },
+      { name: "Chicken Strips", description: "Mentioned as part of the cafe's publicly promoted event platters." },
+      { name: "Buffalo Wings", description: "A dish mentioned in public customer reviews." },
     ],
   },
   {
-    id: "burgers",
-    title: "Burgers & Sandwiches",
-    note: "The house favourite",
+    id: "soups",
+    title: "Soups & Salads",
+    note: "Dishes mentioned by visitors",
     items: [
-      {
-        name: "Classic Chicken Burger",
-        description: "Grilled chicken patty, cheese, lettuce, tomato and house sauce.",
-      },
-      { name: "Beef Cheese Burger", description: "Beef patty, melted cheddar, caramelised onion, pickles." },
-      { name: "Crispy Zinger Burger", description: "Buttermilk-fried chicken, slaw, spicy mayo." },
-      { name: "Club Sandwich", description: "Triple-decker chicken, egg and cheese, served with fries." },
+      { name: "Soup of the Day", description: "Listed in a public cafe visit video; current soup selection and price are unconfirmed." },
+      { name: "Seafood Soup", description: "Listed in a public cafe visit video; current availability is unconfirmed." },
+      { name: "Cream of Mushroom Soup", description: "Mentioned in public customer reviews." },
+      { name: "Chicken Cashew Nut Salad", description: "Mentioned in public cafe event posts and customer reviews." },
     ],
   },
   {
-    id: "pasta",
-    title: "Pasta & Mains",
-    note: "Comfort plates, all evening",
+    id: "mains",
+    title: "Mains & Grills",
+    note: "Dishes mentioned in public references",
     items: [
-      {
-        name: "Creamy Chicken Alfredo",
-        description: "Fettuccine in parmesan cream, grilled chicken, cracked pepper.",
-      },
-      { name: "Spicy Beef Pasta", description: "Tomato chilli sauce, minced beef, herbs, parmesan." },
-      { name: "Grilled Chicken & Rice", description: "Charred chicken, buttered rice, seasonal vegetables." },
-      { name: "Fish & Chips", description: "Golden battered fish, fries, tartar sauce, lemon." },
+      { name: "Fish & Chips", description: "Mentioned in public customer reviews." },
+      { name: "Fish BBQ", description: "Mentioned in public customer reviews." },
+      { name: "Butter Tilla Chicken Masala", description: "Mentioned by a diner in a public customer review." },
+      { name: "Chicken Reshmi Kebab", description: "Mentioned in public customer reviews." },
+      { name: "Szechuan Chicken", description: "Mentioned as part of a cafe-promoted event platter in July 2026." },
+      { name: "Egg Fried Rice", description: "Mentioned as part of a cafe-promoted event platter in July 2026." },
     ],
   },
   {
-    id: "shakes",
-    title: "Shakes & Coffee",
-    note: "Cold, sweet, late",
+    id: "sides",
+    title: "Breads & Sides",
+    note: "Items mentioned by diners",
     items: [
-      { name: "Chocolate Milkshake", description: "Thick chocolate shake, whipped cream, chocolate drizzle." },
-      { name: "Cold Coffee", description: "Double espresso, milk, ice, a dusting of cocoa." },
-      { name: "Mango Smoothie", description: "Seasonal mango, yoghurt, honey, crushed ice." },
-      { name: "Cappuccino", description: "Freshly pulled espresso with steamed milk foam." },
+      { name: "Butter Naan", description: "Mentioned in public customer reviews." },
+      { name: "Garlic Naan", description: "Mentioned in public customer reviews; the price reported by a diner may be outdated." },
+      { name: "Rumali Roti", description: "Mentioned in public customer reviews; the price reported by a diner may be outdated." },
+      { name: "Mozzarella Cheese Stick", description: "Mentioned as part of a cafe-promoted event platter in July 2026." },
     ],
   },
 ];
