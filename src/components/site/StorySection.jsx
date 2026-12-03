@@ -7,17 +7,17 @@ const NOTES = [
   {
     number: "01",
     title: "Garden courtyard",
-    body: "Rustic wooden tables set around a water fountain, under big trees and flowering plants.",
+    body: "Outdoor seating arranged around trees, warm lights and rustic wooden furniture.",
   },
   {
     number: "02",
-    title: "Neon after dark",
-    body: "Fairy lights in the branches first, then neon along the walkway once the sun drops.",
+    title: "Evenings outdoors",
+    body: "The publicly listed cafe photograph shows the garden seating illuminated after dark.",
   },
   {
     number: "03",
     title: "Open till midnight",
-    body: "Doors stay open from noon to twelve, so dinner never has to be rushed.",
+    body: "The cafe's public listings state daily hours from noon to midnight; confirm before visiting.",
   },
 ];
 
@@ -29,7 +29,7 @@ export default function StorySection() {
           <div className="overflow-hidden rounded-[1.75rem] border border-primary/25 shadow-[0_50px_100px_-60px_hsl(var(--primary)/0.6)]">
             <Image
               src={IMAGES.garden}
-              alt="The garden courtyard with its stone water fountain, wooden benches and flowers"
+              alt="Publicly listed photograph of Raindrop Garden Cafe's outdoor garden seating at night"
               className="block h-full w-full"
             />
           </div>
@@ -50,12 +50,10 @@ export default function StorySection() {
           >
             <p className="eyebrow">The Garden</p>
             <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.5rem)] font-light leading-[1.04] tracking-tight">
-              An evening that begins the moment you step off the 300ft road.
+              An open-air garden setting in Purbachal.
             </h2>
             <p className="mt-7 text-lg leading-relaxed text-muted-foreground">
-              Raindrop Garden Cafe is a garden and cafe in Purbachal Sector 1, minutes from the cricket
-              stadium. A courtyard with a fountain and rustic wooden furniture, greenery on every side,
-              and lighting that goes from warm gold to neon as the night settles in.
+              Raindrop Garden Cafe is in Purbachal Sector 1, near the cricket stadium. Its public listing photographs show outdoor garden seating, wooden furniture and warm lighting after dark.
             </p>
           </motion.div>
 
