@@ -42,18 +42,20 @@ const DETAILS = {
   },
 };
 
-function SampleImageLabel() {
+export function SampleImageLabel({ position = "top-right" }) {
+  const positionClass = position === "bottom-right" ? "bottom-3 right-3" : "right-3 top-3";
+
   return (
     <span
       aria-label="Sample image"
-      className="pointer-events-none absolute right-3 top-3 z-20 rounded-md border border-white/20 bg-black/80 px-2 py-1 text-[11px] font-medium leading-none text-white shadow-[0_2px_12px_rgba(0,0,0,0.45)] backdrop-blur-sm"
+      className={`pointer-events-none absolute z-20 rounded border border-white/20 bg-black/75 px-2 py-1 text-[11px] font-medium leading-none text-white shadow-[0_2px_12px_rgba(0,0,0,0.45)] backdrop-blur-sm ${positionClass}`}
     >
       Sample image
     </span>
   );
 }
 
-export default function CafeImage({ slot, className = "", priority = false }) {
+export default function CafeImage({ slot, className = "", priority = false, showLabel = true }) {
   const details = DETAILS[slot] || {
     alt: "Sample image: garden cafe atmosphere",
     width: 1200,
@@ -66,6 +68,7 @@ export default function CafeImage({ slot, className = "", priority = false }) {
 
   return (
     <div className={`relative h-full w-full overflow-hidden bg-[#173b2c] ${className}`}>
+      {/* Replace with owner-approved photo. */}
       <img
         src={src}
         alt={details.alt}
@@ -77,7 +80,7 @@ export default function CafeImage({ slot, className = "", priority = false }) {
         onError={useFallback}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <SampleImageLabel />
+      {showLabel && <SampleImageLabel />}
     </div>
   );
 }
