@@ -15,14 +15,14 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "13%"]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.1, 1.2]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.13]);
 
   return (
     <section id="top" ref={sectionRef} className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32 md:pb-24">
       <motion.div style={{ y: imageY, scale: imageScale }} className="absolute inset-0 -z-20">
-        <Image src={IMAGES.hero} alt="Illustrative garden cafe concept at night with warm lights and a fountain" className="block h-full w-full" />
+        <Image src={IMAGES.hero} alt="Publicly listed photograph of Raindrop Garden Cafe's outdoor garden seating at night" className="block h-full w-full" />
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/80 via-background/55 to-background" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/85 via-background/55 to-background" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(90%_70%_at_18%_18%,hsl(var(--primary)/0.18),transparent_60%)]" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_88%_76%,hsl(var(--neon)/0.14),transparent_65%)]" />
 
@@ -36,7 +36,7 @@ export default function Hero() {
             A garden table<br /><span className="italic text-royal">under the open sky.</span>
           </motion.h1>
           <motion.p variants={fadeUp} className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Slow evenings, garden-side conversations and a table waiting for your people. Discover the Raindrop Garden Cafe concept in Purbachal.
+            Garden-side conversations, warm evening lights and a table waiting for your people at Raindrop Garden Cafe, Purbachal.
           </motion.p>
           <motion.div variants={fadeUp} className="mt-7 flex flex-wrap gap-3">
             <span className="chip"><Clock className="h-3 w-3" /> {CAFE.hoursShort}</span>
@@ -51,8 +51,9 @@ export default function Hero() {
           <motion.dl variants={fadeUp} className="mt-14 grid max-w-xl gap-x-10 gap-y-6 border-t border-primary/15 pt-7 sm:grid-cols-3">
             <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-muted-foreground">Setting</dt><dd className="mt-2 text-sm">Garden courtyard</dd></div>
             <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-muted-foreground">Dining</dt><dd className="mt-2 text-sm">Soups · platters · mains</dd></div>
-            <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-muted-foreground">Experience</dt><dd className="mt-2 text-sm">Day to late evening</dd></div>
+            <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-muted-foreground">Hours listed</dt><dd className="mt-2 text-sm">12 PM – 12 AM</dd></div>
           </motion.dl>
+          <motion.p variants={fadeUp} className="mt-5 text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground/80">Photo: public cafe listing · commercial-use approval pending</motion.p>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 1 }} className="animate-float-slow lg:justify-self-end">
