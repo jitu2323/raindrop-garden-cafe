@@ -8,14 +8,21 @@ const SHOTS = [
     src: IMAGES.garden,
     alt: "Publicly listed photograph of Raindrop Garden Cafe's outdoor garden seating at night",
     caption: "The garden after dark",
-    meta: "Public cafe listing photo",
+    meta: "Cafe listing photograph",
     className: "sm:col-span-2 aspect-[16/10]",
   },
   {
+    src: IMAGES.banquet,
+    alt: "Publicly listed photograph of Raindrop Garden Cafe's covered dining and event seating setup",
+    caption: "Covered dining and events",
+    meta: "Cafe listing photograph",
+    className: "aspect-[4/5]",
+  },
+  {
     src: IMAGES.food,
-    alt: "Publicly listed photograph of food served at Raindrop Garden Cafe",
+    alt: "Publicly listed photograph of a meal served at Raindrop Garden Cafe",
     caption: "A table at Raindrop",
-    meta: "Public cafe listing photo",
+    meta: "Cafe listing photograph",
     className: "aspect-[4/5]",
   },
 ];
@@ -25,12 +32,12 @@ export default function GallerySection() {
     <section id="atmosphere" className="scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="max-w-2xl">
-          <p className="eyebrow">Real cafe photographs</p>
+          <p className="eyebrow">Cafe photographs</p>
           <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.5rem)] font-light leading-[1.04] tracking-tight">
             A look at Raindrop Garden Cafe.
           </h2>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            These photographs are publicly listed for the cafe. Photo ownership and permission for commercial website use still need confirmation from the cafe.
+            Photographs found on public listings for the cafe. Image ownership and permission for commercial website use should be confirmed with the cafe.
           </p>
         </div>
 
