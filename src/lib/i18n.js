@@ -36,6 +36,16 @@ Object.assign(PAIRS, {
  "The cafe team will confirm availability.":"ক্যাফের টিম প্রাপ্যতা নিশ্চিত করবে.","The cafe team will contact you to confirm availability and any special arrangements.":"ক্যাফের টিম যোগাযোগ করে প্রাপ্যতা ও বিশেষ ব্যবস্থার বিষয়টি নিশ্চিত করবে।","Garden dining":"বাগানের পরিবেশে খাবার","A garden table, kept for you.":"আপনার জন্য রাখা বাগানের একটি টেবিল।","Menu":"মেনু","Full menu":"সম্পূর্ণ মেনু","Browse the menu":"মেনু দেখুন","Digital menu page":"ডিজিটাল মেনু পেজ"
 });
 
+
+Object.assign(PAIRS,{
+ "Garden Cafe":"গার্ডেন ক্যাফে","Garden Cafe · Purbachal Sector 1 · Dhaka":"গার্ডেন ক্যাফে · পূর্বাচল সেক্টর ১ · ঢাকা","Open daily · 12:00 PM – 12:00 AM":"প্রতিদিন খোলা · দুপুর ১২টা – রাত ১২টা","12:00 PM – 12:00 AM":"দুপুর ১২টা – রাত ১২টা","Purbachal · Dhaka":"পূর্বাচল · ঢাকা","A place to unwind":"স্বস্তিতে সময় কাটানোর জায়গা","Warm evening lights":"সন্ধ্যার মনোরম আলো","Private event enquiries":"ব্যক্তিগত আয়োজনের অনুসন্ধান","Outdoor seating":"খোলা জায়গায় বসার ব্যবস্থা","Open daily until midnight":"প্রতিদিন রাত ১২টা পর্যন্ত খোলা","A place to unwind":"স্বস্তিতে সময় কাটানোর জায়গা","A garden table, kept for you.":"আপনার জন্য রাখা বাগানের একটি টেবিল।",
+ "The garden after dark":"রাতের বাগান","Indoor seating":"ভেতরের বসার জায়গা","Covered dining and events":"আচ্ছাদিত খাবার ও আয়োজনের জায়গা","Garden setting":"বাগানের পরিবেশ","Dining and events":"খাবার ও আয়োজন","From the cafe":"ক্যাফে থেকে","The Garden":"বাগানের পরিবেশ","Cafe operations":"ক্যাফে পরিচালনা","A place to unwind":"স্বস্তিতে সময় কাটানোর জায়গা",
+ "Your":"আপনার","enquiry has been saved. The cafe team must confirm the date, capacity and arrangements. Send the details to the cafe on WhatsApp for a prompt response.":"অনুরোধটি সংরক্ষিত হয়েছে। তারিখ, ধারণক্ষমতা ও আয়োজন ক্যাফে নিশ্চিত করবে। দ্রুত উত্তর পেতে হোয়াটসঅ্যাপে বিস্তারিত পাঠান।",
+ "Your request for":"আপনার অনুরোধ","has been saved. The cafe must confirm the booking; send the details to the cafe team on WhatsApp so they can respond promptly.":"সংরক্ষিত হয়েছে। বুকিং ক্যাফেকে নিশ্চিত করতে হবে। দ্রুত উত্তর পেতে বিস্তারিত হোয়াটসঅ্যাপে পাঠান।",
+ "Please enter a valid phone number.":"সঠিক ফোন নম্বর লিখুন।","The enquiry could not be saved online. Please send it directly through WhatsApp.":"অনুরোধটি অনলাইনে সংরক্ষণ করা যায়নি। সরাসরি হোয়াটসঅ্যাপে পাঠান।",
+ "The cafe team will confirm availability.":"ক্যাফের টিম প্রাপ্যতা নিশ্চিত করবে।","Send enquiry on WhatsApp":"হোয়াটসঅ্যাপে অনুরোধ পাঠান","Notify the cafe on WhatsApp":"হোয়াটসঅ্যাপে ক্যাফেকে জানান","View site":"ওয়েবসাইট দেখুন","QR menu":"কিউআর মেনু","Private events":"ব্যক্তিগত আয়োজন","The Table":"খাবারের আয়োজন","Scan · Browse · Enjoy":"স্ক্যান · দেখুন · উপভোগ করুন","Take the menu to every table.":"প্রতিটি টেবিলে থাকুক ডিজিটাল মেনু।","Open QR menu":"কিউআর মেনু খুলুন","Digital menu page":"ডিজিটাল মেনু পেজ","Print page":"পেজ প্রিন্ট করুন"
+});
+
 const EN_TO_BN = new Map(Object.entries(PAIRS));
 const BN_TO_EN = new Map(Object.entries(PAIRS).map(([en,bn])=>[bn,en]));
 let currentLanguage = "en";
@@ -48,6 +58,7 @@ function translateNode(node, language) {
 }
 export function applyLanguage(language, root = document.body) {
   currentLanguage = language === "bn" ? "bn" : "en";
+  document.documentElement.lang = currentLanguage;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(node) { return node.parentElement?.closest("script,style,noscript") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
   let node; while ((node = walker.nextNode())) translateNode(node, currentLanguage);
   root.querySelectorAll("input[placeholder],textarea[placeholder],button[aria-label],a[aria-label],img[alt]").forEach((el) => { for (const attr of ["placeholder","aria-label","alt"]) { const value=el.getAttribute(attr); if(!value) continue; const dict=currentLanguage === "bn" ? EN_TO_BN : BN_TO_EN; if(dict.has(value)) el.setAttribute(attr,dict.get(value)); } });
