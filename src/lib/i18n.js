@@ -389,6 +389,16 @@ Object.assign(PAIRS, {
   "Crisp cheese sticks with a soft centre.": "বাইরে মচমচে, ভেতরে নরম চিজ স্টিকস।",
 });
 
+Object.assign(PAIRS, {
+  "Food and atmosphere": "খাবার ও পরিবেশ",
+  "Gallery (sample images)": "গ্যালারি (নমুনা ছবি)",
+  "Real photos will be added after the cafe supplies approved images.": "ক্যাফের অনুমোদিত ছবি পাওয়া গেলে আসল ছবি যুক্ত করা হবে।",
+  "Illustrative image": "নমুনা ছবি",
+  "Opening hours: see Visit section": "খোলার সময়: ভিজিট বিভাগে দেখুন",
+  "This is a demo. Menu, prices and booking operations are subject to the cafe's approval.": "এটি একটি ডেমো। মেনু, দাম ও বুকিং কার্যক্রম ক্যাফের অনুমোদনসাপেক্ষ।",
+  "Sample website by JIJUM Labs": "নমুনা ওয়েবসাইট: JIJUM Labs",
+  "WhatsApp number to be added": "হোয়াটসঅ্যাপ নম্বর যোগ করা হবে",
+});
 const EN_TO_BN = new Map(Object.entries(PAIRS));
 const BN_TO_EN = new Map(Object.entries(PAIRS).map(([en,bn])=>[bn,en]));
 let currentLanguage = "en";

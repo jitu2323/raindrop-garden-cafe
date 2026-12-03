@@ -4,6 +4,7 @@ import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
 import appCss from "@/index.css?url";
+import { BUSINESS } from "../../lib/business.ts";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -33,7 +34,7 @@ function RootComponent() {
 function RootDocument({ children }) {
   return (
     <html lang="en">
-      <head><HeadContent /></head>
+      <head><HeadContent /><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({ "@context": "https://schema.org", "@type": "CafeOrCoffeeShop", name: BUSINESS.name, telephone: BUSINESS.phoneDisplay[0], address: { "@type": "PostalAddress", streetAddress: BUSINESS.addressLine1, addressLocality: BUSINESS.addressLine2, addressCountry: "BD" }, openingHours: BUSINESS.hoursSchema })}} /></head>
       <body data-react-root="true">
         {children}
         <Scripts />
