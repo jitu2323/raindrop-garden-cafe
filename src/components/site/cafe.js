@@ -16,13 +16,10 @@ export const CAFE = {
   whatsapp: "8801713313171",
 };
 
+// Publicly listed Raindrop Garden Cafe photos. Owner approval/licensing should be confirmed before production use.
 export const IMAGES = {
-  // Generated concept imagery. Replace with owner-supplied venue and food photography before launch.
-  hero: "https://media.base44.com/images/public/6b0f20c66600bd0862e7271c/eeedf4eca683b475ab4af9c8f494cbfa_generated_image.png",
-  garden: "https://media.base44.com/images/public/6b0f20c66600bd0862e7271c/b00872d7ff36a7f48226557d6dec3232_generated_image.png",
-  interior: "https://media.base44.com/images/public/6b0f20c66600bd0862e7271c/6f949a331c9d85858f6f5100c951d145_generated_image.png",
-  burger: "https://media.base44.com/images/public/6b0f20c66600bd0862e7271c/f3b9683906c487be83cb147bcbc63d44_generated_image.png",
-  pasta: "https://media.base44.com/images/public/6b0f20c66600bd0862e7271c/c0da4397571122b31a8e47145727934c_generated_image.png",
-  shake: "https://media.base44.com/images/public/6b0f20c66600bd0862e7271c/4ddbab74b996ad6bf720f7b691ebec9c_generated_image.png",
-  platter: "https://media.base44.com/images/public/6b0f20c66600bd0862e7271c/aa802d149a5f7d8a9d263eac0cc57396_generated_image.png",
+  hero: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/cover/20252-raindrop-garden-cafe-cover.jpg",
+  garden: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/cover/20252-raindrop-garden-cafe-cover.jpg",
+  food: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/original/20252-10783_raindrop-garden-cafe-food.png",
+  logo: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/logo/20252-raindrop-garden-cafe-logo.jpg",
 };
