@@ -1,6 +1,6 @@
 import { useEffect,useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import { Menu, Phone, X, Languages } from "lucide-react";
 import { CAFE } from "./cafe";
 const NAV=[{label:"Home",to:"/"},{label:"Menu",to:"/menu"},{label:"Events",to:"/events"},{label:"Atmosphere",to:"/",hash:"atmosphere"},{label:"Visit",to:"/",hash:"visit"}];
