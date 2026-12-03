@@ -42,6 +42,17 @@ const DETAILS = {
   },
 };
 
+function SampleImageLabel() {
+  return (
+    <span
+      aria-label="Sample image"
+      className="pointer-events-none absolute right-3 top-3 z-20 rounded-md border border-white/20 bg-black/80 px-2 py-1 text-[11px] font-medium leading-none text-white shadow-[0_2px_12px_rgba(0,0,0,0.45)] backdrop-blur-sm"
+    >
+      Sample image
+    </span>
+  );
+}
+
 export default function CafeImage({ slot, className = "", priority = false }) {
   const details = DETAILS[slot] || {
     alt: "Sample image: garden cafe atmosphere",
@@ -66,9 +77,7 @@ export default function CafeImage({ slot, className = "", priority = false }) {
         onError={useFallback}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <span className="absolute bottom-3 left-3 z-10 rounded bg-black/45 px-2 py-1 text-[11px] font-medium leading-none text-white/90">
-        Sample image
-      </span>
+      <SampleImageLabel />
     </div>
   );
 }
