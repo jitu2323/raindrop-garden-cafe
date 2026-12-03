@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import CafeImage from "./CafeImage";
+import { CAFE } from "./cafe";
 import TiltCard from "./TiltCard";
 
 const NOTES = [
@@ -26,7 +27,7 @@ export default function StorySection() {
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
             <p className="eyebrow">The Garden</p>
             <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.5rem)] font-light leading-[1.04] tracking-tight">Our garden</h2>
-            <p className="mt-7 text-lg leading-relaxed text-muted-foreground">On the 300ft road, near the Purbachal cricket stadium.</p>
+            <p className="mt-7 text-lg leading-relaxed text-muted-foreground"><span className="mb-1 block text-[0.58rem] uppercase tracking-wider text-primary">Sample location · confirm with cafe</span>{CAFE.landmark}.</p>
           </motion.div>
           <div className="mt-11 space-y-6">
             {NOTES.map((note, index) => (
