@@ -34,7 +34,7 @@ function RootComponent() {
 function RootDocument({ children }) {
   return (
     <html lang="en">
-      <head><HeadContent /><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({ "@context": "https://schema.org", "@type": "CafeOrCoffeeShop", name: BUSINESS.name, telephone: BUSINESS.phoneDisplay[0], address: { "@type": "PostalAddress", streetAddress: BUSINESS.addressLine1, addressLocality: BUSINESS.addressLine2, addressCountry: "BD" }, openingHours: BUSINESS.hoursSchema })}} /></head>
+      <head><HeadContent /><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({ "@context": "https://schema.org", "@type": "CafeOrCoffeeShop", name: BUSINESS.name, telephone: BUSINESS.phoneDisplay[0] })}} /></head>
       <body data-react-root="true">
         {children}
         <Scripts />
