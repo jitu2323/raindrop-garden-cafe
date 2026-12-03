@@ -5,24 +5,17 @@ import { IMAGES } from "./cafe";
 
 const SHOTS = [
   {
-    src: IMAGES.interior,
-    alt: "Rustic wooden interior seating with warm hanging bulbs and plants",
-    caption: "Inside the cafe",
-    meta: "Rustic wood, warm bulbs",
+    src: IMAGES.garden,
+    alt: "Publicly listed photograph of Raindrop Garden Cafe's outdoor garden seating at night",
+    caption: "The garden after dark",
+    meta: "Public cafe listing photo",
     className: "sm:col-span-2 aspect-[16/10]",
   },
   {
-    src: IMAGES.garden,
-    alt: "Garden courtyard with a stone water fountain, wooden benches and flowers",
-    caption: "The fountain courtyard",
-    meta: "Daytime, under the trees",
-    className: "aspect-[4/5]",
-  },
-  {
-    src: IMAGES.hero,
-    alt: "Garden seating at night lit by fairy lights and neon",
-    caption: "Neon after dark",
-    meta: "Lights on, music low",
+    src: IMAGES.food,
+    alt: "Publicly listed photograph of food served at Raindrop Garden Cafe",
+    caption: "A table at Raindrop",
+    meta: "Public cafe listing photo",
     className: "aspect-[4/5]",
   },
 ];
@@ -32,10 +25,13 @@ export default function GallerySection() {
     <section id="atmosphere" className="scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="max-w-2xl">
-          <p className="eyebrow">Atmosphere</p>
+          <p className="eyebrow">Real cafe photographs</p>
           <h2 className="mt-6 font-display text-[clamp(2rem,4vw,3.5rem)] font-light leading-[1.04] tracking-tight">
-            Garden by day, neon by night.
+            A look at Raindrop Garden Cafe.
           </h2>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+            These photographs are publicly listed for the cafe. Photo ownership and permission for commercial website use still need confirmation from the cafe.
+          </p>
         </div>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
