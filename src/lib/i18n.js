@@ -515,6 +515,15 @@ Object.assign(PAIRS, {
   "Map showing Raindrop Garden Cafe search location in Purbachal": "পূর্বাচলে রেইনড্রপ গার্ডেন ক্যাফের অবস্থান দেখানো মানচিত্র",
 });
 
+
+Object.assign(PAIRS, {
+  "Plot 02, Nila Market, Road 402": "প্লট ০২, নীলা মার্কেট, রোড ৪০২",
+  "Sector 1, Purbachal, Dhaka": "সেক্টর ১, পূর্বাচল, ঢাকা",
+  "Hours · please confirm": "সময় · অনুগ্রহ করে নিশ্চিত করুন",
+  "Hours · please confirm:": "সময় · অনুগ্রহ করে নিশ্চিত করুন:",
+  "Secondary phone · please confirm": "দ্বিতীয় ফোন নম্বর · অনুগ্রহ করে নিশ্চিত করুন",
+});
+
 const EN_TO_BN = new Map(Object.entries(PAIRS));
 const BN_TO_EN = new Map(Object.entries(PAIRS).map(([en,bn])=>[bn,en]));
 let currentLanguage = "en";
