@@ -21,6 +21,7 @@ export const CAFE = {
 export const IMAGES = {
   hero: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/cover/20252-raindrop-garden-cafe-cover.jpg",
   garden: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/cover/20252-raindrop-garden-cafe-cover.jpg",
+  interior: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/original/20252-10785_raindrop-garden-cafe-inside.png",
   food: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/original/20252-10783_raindrop-garden-cafe-food.png",
   banquet: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/original/20252-10784_raindrop-garden-cafe-sitting.png",
   logo: "https://cdn.moumachi.com.bd/listings/2019-12/17288/images/logo/20252-raindrop-garden-cafe-logo.jpg",
