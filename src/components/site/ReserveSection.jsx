@@ -16,7 +16,7 @@ export default function ReserveSection() {
           </p>
 
           <div className="mt-10 space-y-3 text-sm text-muted-foreground">
-            <p>{CAFE.hours}</p>
+            <p><span className="text-primary">Hours · please confirm: </span>{CAFE.hours}</p>
             <p>
               Prefer to talk?{" "}
               <a
@@ -30,7 +30,7 @@ export default function ReserveSection() {
                 href={`tel:${CAFE.phones[1]}`}
                 className="text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
               >
-                {CAFE.phoneDisplay[1]}
+                <span className="ml-1 text-xs text-primary">Secondary phone · please confirm</span> {CAFE.phoneDisplay[1]}
               </a>
             </p>
           </div>
