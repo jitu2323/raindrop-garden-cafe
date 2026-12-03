@@ -1,0 +1,19 @@
+import { Check, Loader2, Phone, X, MessageCircle } from "lucide-react";
+import { CAFE } from "@/components/site/cafe";
+
+const STATUS_STYLES = { new: "border-primary/40 bg-primary/10 text-primary", confirmed: "border-accent/50 bg-accent/10 text-accent", declined: "border-destructive/40 bg-destructive/10 text-destructive" };
+function formatDate(value) { if (!value) return "No date"; const date = new Date(`${value}T12:00:00Z`); if (Number.isNaN(date.getTime())) return value; return date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); }
+
+export default function ReservationsTable({ reservations, onStatus, pendingId }) {
+  if (reservations.length === 0) return <div className="royal-panel flex flex-col items-center gap-3 px-6 py-16 text-center"><p className="font-display text-2xl">No matching requests</p><p className="max-w-sm text-sm text-muted-foreground">New website reservations and event enquiries will appear here when submitted.</p></div>;
+  return <div className="space-y-3">{reservations.map((reservation) => {
+    const busy = pendingId === reservation.id; const status = reservation.status || "new"; const isEvent = (reservation.notes || "").includes("PRIVATE EVENT ENQUIRY");
+    const message = `Hello ${reservation.guest_name}, regarding your ${isEvent ? "event enquiry" : "table request"} at Raindrop Garden Cafe for ${formatDate(reservation.date)} at ${reservation.time}. Please contact us if you need any changes.`;
+    const wa = `https://wa.me/${CAFE.whatsapp}?text=${encodeURIComponent(message)}`;
+    return <article key={reservation.id} className="royal-panel grid gap-5 p-5 md:grid-cols-[1.1fr_1fr_auto] md:items-center">
+      <div><div className="flex flex-wrap items-center gap-3"><p className="font-display text-xl">{reservation.guest_name}</p><span className={`rounded-full border px-2.5 py-1 text-[0.5rem] uppercase tracking-[0.2em] ${STATUS_STYLES[status] || STATUS_STYLES.new}`}>{status}</span>{isEvent && <span className="rounded-full border border-neon/40 bg-neon/10 px-2.5 py-1 text-[0.5rem] uppercase tracking-[0.2em] text-neon">Event enquiry</span>}</div><div className="mt-2 flex flex-wrap gap-4 text-sm text-muted-foreground"><a href={`tel:${reservation.phone}`} className="inline-flex items-center gap-2 hover:text-primary"><Phone className="h-3.5 w-3.5" />{reservation.phone}</a><a href={wa} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-primary"><MessageCircle className="h-3.5 w-3.5" />WhatsApp</a></div>{reservation.email && <p className="mt-1 text-xs text-muted-foreground">{reservation.email}</p>}{reservation.notes && <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground/80">{reservation.notes}</p>}</div>
+      <div className="text-sm text-muted-foreground"><p className="text-foreground">{formatDate(reservation.date)}</p><p className="mt-0.5">{reservation.time} · {reservation.party_size} guests</p></div>
+      <div className="flex flex-wrap gap-2 md:justify-end"><button type="button" disabled={busy || status === "confirmed"} onClick={() => onStatus(reservation.id, "confirmed")} className="inline-flex h-10 items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 text-[0.56rem] uppercase tracking-[0.18em] text-accent hover:bg-accent/20 disabled:opacity-40">{busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />} Confirm</button><button type="button" disabled={busy || status === "declined"} onClick={() => onStatus(reservation.id, "declined")} className="inline-flex h-10 items-center gap-2 rounded-full border border-destructive/40 bg-destructive/10 px-4 text-[0.56rem] uppercase tracking-[0.18em] text-destructive hover:bg-destructive/20 disabled:opacity-40"><X className="h-3.5 w-3.5" /> Decline</button></div>
+    </article>;
+  })}</div>;
+}
