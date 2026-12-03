@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
-    "lint": "eslint . --quiet",
+    "build": "npm run lint && vite build",
+    "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "preview": "vite preview"
   },
