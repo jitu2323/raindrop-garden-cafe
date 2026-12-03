@@ -47,6 +47,9 @@ Object.assign(PAIRS,{
 });
 
 Object.assign(PAIRS,{"Scan to open the digital menu":"ডিজিটাল মেনু খুলতে স্ক্যান করুন","Sample":"নমুনা"});
+Object.assign(PAIRS,{
+ "Soups · platters · mains":"স্যুপ · প্ল্যাটার · মূল খাবার","Sector 1":"সেক্টর ১","Prefer to talk?":"সরাসরি কথা বলতে চান?","or":"অথবা","Open menu":"মেনু খুলুন","Close menu":"মেনু বন্ধ করুন","Enquiry only — date, guest capacity, menu, pricing and availability must be confirmed by the cafe.":"এটি শুধু একটি অনুসন্ধান—তারিখ, অতিথি ধারণক্ষমতা, মেনু, মূল্য ও প্রাপ্যতা ক্যাফে নিশ্চিত করবে।","Share your preferred date, time and group size. The cafe team will contact you to confirm availability and any special arrangements.":"আপনার পছন্দের তারিখ, সময় ও অতিথির সংখ্যা জানান। ক্যাফের টিম যোগাযোগ করে প্রাপ্যতা ও বিশেষ ব্যবস্থার বিষয়টি নিশ্চিত করবে।","Please enter a valid phone number so the cafe can confirm your request.":"আপনার অনুরোধ নিশ্চিত করতে ১০ থেকে ১৪ সংখ্যার সঠিক ফোন নম্বর লিখুন।","Request a table":"টেবিল বুকিং অনুরোধ","Explore menu":"মেনু দেখুন","Garden dining":"বাগানের পরিবেশে খাবার","Garden courtyard":"বাগানের উঠান","A garden table":"বাগানের মাঝে একটি টেবিল","A table at Raindrop":"রেইনড্রপে একটি টেবিল","A place to unwind":"স্বস্তিতে সময় কাটানোর জায়গা","Photos will be added after the cafe supplies approved images.":"ক্যাফের অনুমোদিত ছবি পাওয়া গেলে এখানে যুক্ত করা হবে।","The cafe's real menu will replace this.":"ক্যাফের আসল মেনু পরে যুক্ত করা হবে।"
+});
 const EN_TO_BN = new Map(Object.entries(PAIRS));
 const BN_TO_EN = new Map(Object.entries(PAIRS).map(([en,bn])=>[bn,en]));
 let currentLanguage = "en";
