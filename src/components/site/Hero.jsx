@@ -68,7 +68,7 @@ export default function Hero() {
           <motion.dl variants={fadeUp} className="mt-14 grid max-w-xl gap-x-10 gap-y-6 border-t border-white/25 pt-7 sm:grid-cols-3">
             <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-[#F2D58A]">Setting</dt><dd className="mt-2 text-sm text-white">Garden courtyard</dd></div>
             <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-[#F2D58A]">Dining</dt><dd className="mt-2 text-sm text-white">Soups · platters · mains</dd></div>
-            <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-[#F2D58A]">Opening hours</dt><dd className="mt-2 text-sm text-white">{CAFE.hoursShort}</dd></div>
+            <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-[#F2D58A]">Hours · please confirm</dt><dd className="mt-2 text-sm text-white">{CAFE.hoursShort}</dd></div>
           </motion.dl>
         </motion.div>
 
@@ -80,7 +80,7 @@ export default function Hero() {
               <div className="gold-line my-6" />
               <div className="space-y-5 text-sm">
                 <p className="flex items-start gap-3 text-muted-foreground"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span><span className="block text-[0.58rem] uppercase tracking-wider text-primary">Hours · please confirm</span>{CAFE.hours}</span></p>
-                <p className="flex items-start gap-3 text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span><span className="block text-[0.58rem] uppercase tracking-wider text-primary">Sample address · confirm with cafe</span>{CAFE.addressLine1}, {CAFE.addressLine2}</span></p>
+                <p className="flex items-start gap-3 text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span><span className="block text-[0.58rem] uppercase tracking-wider text-primary">Sample address · confirm with cafe</span><span>{CAFE.addressLine1}</span>, <span>{CAFE.addressLine2}</span></span></p>
                 <a href={"tel:" + CAFE.phones[0]} className="flex items-start gap-3 text-muted-foreground hover:text-primary"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{CAFE.phoneDisplay[0]}</a>
               </div>
               <Link to="/" hash="reserve" className="btn-primary mt-8 w-full"><CalendarDays className="h-4 w-4" />Request a table</Link>
