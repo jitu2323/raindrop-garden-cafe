@@ -10,9 +10,9 @@ export const BUSINESS = {
   // CONFIRM with the cafe
   phones: ["01713313171", "01727700003"],
   // CONFIRM with the cafe
-  phoneDisplay: ["01713 313171", "01727 700003"],
+  phoneDisplay: ["01713-313171", "01727 700003"],
   // CONFIRM with the cafe
-  hours: "Open daily · 12:00 PM – 12:00 AM",
+  hours: "12:00 PM – 12:00 AM",
   // CONFIRM with the cafe
   hoursShort: "12:00 PM – 12:00 AM",
   // CONFIRM with the cafe
