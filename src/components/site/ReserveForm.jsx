@@ -43,9 +43,10 @@ export default function ReserveForm() {
   if (status === "done") return (
     <div className="royal-panel p-8 md:p-10">
       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="h-5 w-5" /></span>
-      <h3 className="mt-6 font-display text-2xl">Request received</h3>
-      <p className="mt-3 text-muted-foreground">Thank you, {form.guest_name.split(" ")[0]}. Your request for {form.party_size} {Number(form.party_size) === 1 ? "guest" : "guests"} on {formatDate(form.date)} at {form.time} has been submitted. The cafe must confirm the booking by phone.</p>
-      <button type="button" onClick={() => { setForm(EMPTY); setStatus("idle"); }} className="btn-ghost mt-8">Send another request</button>
+      <h3 className="mt-6 font-display text-2xl">Request saved</h3>
+      <p className="mt-3 text-muted-foreground">Your request for {form.party_size} {Number(form.party_size) === 1 ? "guest" : "guests"} on {formatDate(form.date)} at {form.time} has been saved. The cafe must confirm the booking; send the details to the cafe team on WhatsApp so they can respond promptly.</p>
+      <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-primary mt-7 w-full"><MessageCircle className="h-4 w-4" /> Notify the cafe on WhatsApp</a>
+      <button type="button" onClick={() => { setForm(EMPTY); setStatus("idle"); }} className="btn-ghost mt-3 w-full">Send another request</button>
     </div>
   );
 
