@@ -31,7 +31,7 @@ export const MENU_SAMPLE = [
     items: [
       { name: "Fish & Chips", description: "Mentioned in public customer reviews." },
       { name: "Fish BBQ", description: "Mentioned in public customer reviews." },
-      { name: "Butter Tilla Chicken Masala", description: "Mentioned by a diner in a public customer review." },
+      { name: "Grilled BBQ Chicken", description: "Mentioned in a public customer review; current availability and exact menu wording need owner confirmation." },
       { name: "Chicken Reshmi Kebab", description: "Mentioned in public customer reviews." },
       { name: "Szechuan Chicken", description: "Mentioned as part of a cafe-promoted event platter in July 2026." },
       { name: "Egg Fried Rice", description: "Mentioned as part of a cafe-promoted event platter in July 2026." },
