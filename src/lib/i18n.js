@@ -465,7 +465,6 @@ Object.assign(PAIRS, {
   "We couldn't send your request. Please try again. Your details are still here.": "আপনার অনুরোধ পাঠানো যায়নি। আবার চেষ্টা করুন। আপনার দেওয়া তথ্য মুছে যায়নি।",
   "Sending request…": "অনুরোধ পাঠানো হচ্ছে…",
   "Request a table": "টেবিল বুকিং অনুরোধ",
-  "Request a table": "টেবিল বুকিং অনুরোধ",
   "Full name": "পুরো নাম",
   "Your full name": "আপনার পুরো নাম",
   "Email · optional": "ইমেইল · ঐচ্ছিক",
@@ -480,6 +479,25 @@ Object.assign(PAIRS, {
   "Facebook": "ফেসবুক",
   "Instagram": "ইনস্টাগ্রাম",
   "Print page": "পেজ প্রিন্ট করুন",
+});
+
+
+Object.assign(PAIRS, {
+  "Sector 1 · Purbachal · Dhaka": "সেক্টর ১ · পূর্বাচল · ঢাকা",
+  "Sample address · confirm with cafe": "নমুনা ঠিকানা · ক্যাফেতে নিশ্চিত করুন",
+  "Hours · please confirm": "সময় · অনুগ্রহ করে নিশ্চিত করুন",
+  "Hours · please confirm before visiting": "সময় · যাওয়ার আগে নিশ্চিত করুন",
+  "Secondary phone · please confirm": "দ্বিতীয় ফোন নম্বর · অনুগ্রহ করে নিশ্চিত করুন",
+  "Address · please confirm with cafe": "ঠিকানা · ক্যাফেতে নিশ্চিত করুন",
+  "Primary phone": "প্রধান ফোন নম্বর",
+  "Welcome": "স্বাগতম",
+  "items": "টি পদ",
+  "Guests": "অতিথি",
+  "Send event enquiry": "আয়োজনের অনুরোধ পাঠান",
+  "The cafe team must confirm the date, capacity and arrangements.": "তারিখ, ধারণক্ষমতা ও আয়োজন ক্যাফে নিশ্চিত করবে।",
+  "Send the details to the cafe on WhatsApp for a prompt response.": "দ্রুত উত্তর পেতে বিস্তারিত হোয়াটসঅ্যাপে ক্যাফেকে পাঠান।",
+  "Please enter a valid phone number.": "সঠিক ফোন নম্বর লিখুন।",
+  "The enquiry could not be saved online. Please send it directly through WhatsApp.": "অনুরোধটি অনলাইনে সংরক্ষণ করা যায়নি। সরাসরি হোয়াটসঅ্যাপে পাঠান।",
 });
 
 const EN_TO_BN = new Map(Object.entries(PAIRS));
