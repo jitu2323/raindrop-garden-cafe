@@ -50,6 +50,45 @@ Object.assign(PAIRS,{"Scan to open the digital menu":"ডিজিটাল ম�
 Object.assign(PAIRS,{
  "Soups · platters · mains":"স্যুপ · প্ল্যাটার · মূল খাবার","Sector 1":"সেক্টর ১","Prefer to talk?":"সরাসরি কথা বলতে চান?","or":"অথবা","Open menu":"মেনু খুলুন","Close menu":"মেনু বন্ধ করুন","Enquiry only — date, guest capacity, menu, pricing and availability must be confirmed by the cafe.":"এটি শুধু একটি অনুসন্ধান—তারিখ, অতিথি ধারণক্ষমতা, মেনু, মূল্য ও প্রাপ্যতা ক্যাফে নিশ্চিত করবে।","Share your preferred date, time and group size. The cafe team will contact you to confirm availability and any special arrangements.":"আপনার পছন্দের তারিখ, সময় ও অতিথির সংখ্যা জানান। ক্যাফের টিম যোগাযোগ করে প্রাপ্যতা ও বিশেষ ব্যবস্থার বিষয়টি নিশ্চিত করবে।","Please enter a valid phone number so the cafe can confirm your request.":"আপনার অনুরোধ নিশ্চিত করতে ১০ থেকে ১৪ সংখ্যার সঠিক ফোন নম্বর লিখুন।","Request a table":"টেবিল বুকিং অনুরোধ","Explore menu":"মেনু দেখুন","Garden dining":"বাগানের পরিবেশে খাবার","Garden courtyard":"বাগানের উঠান","A garden table":"বাগানের মাঝে একটি টেবিল","A table at Raindrop":"রেইনড্রপে একটি টেবিল","A place to unwind":"স্বস্তিতে সময় কাটানোর জায়গা","Photos will be added after the cafe supplies approved images.":"ক্যাফের অনুমোদিত ছবি পাওয়া গেলে এখানে যুক্ত করা হবে।","The cafe's real menu will replace this.":"ক্যাফের আসল মেনু পরে যুক্ত করা হবে।"
 });
+
+Object.assign(PAIRS, {
+  "Our garden": "আমাদের বাগান",
+  "Gallery": "গ্যালারি",
+  "On the 300ft road, near the Purbachal cricket stadium.": "৩০০ ফিট সড়কে, পূর্বাচল ক্রিকেট স্টেডিয়ামের কাছে।",
+  "Cafe photo coming soon": "ছবি শীঘ্রই আসছে",
+  "Thanks, we have your request. The cafe will call you to confirm.": "ধন্যবাদ, আপনার অনুরোধটি পেয়েছি। নিশ্চিত করতে ক্যাফে থেকে আপনাকে ফোন করা হবে।",
+  "Please enter your name.": "আপনার নাম লিখুন।",
+  "Enter a valid Bangladesh mobile number (01XXXXXXXXX or +8801XXXXXXXXX).": "সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন (01XXXXXXXXX অথবা +8801XXXXXXXXX)।",
+  "Please choose today or a future date.": "আজ অথবা পরের কোনো তারিখ নির্বাচন করুন।",
+  "Please select a reservation time.": "অনুগ্রহ করে বুকিংয়ের সময় নির্বাচন করুন।",
+  "Please select the number of guests.": "অতিথির সংখ্যা নির্বাচন করুন।",
+  "Something went wrong. Please try again or contact the cafe on WhatsApp.": "সমস্যা হয়েছে। আবার চেষ্টা করুন অথবা হোয়াটসঅ্যাপে ক্যাফের সঙ্গে যোগাযোগ করুন।",
+  "Sending request…": "অনুরোধ পাঠানো হচ্ছে…",
+  "Guests": "অতিথি",
+  "Select guests": "অতিথির সংখ্যা নির্বাচন করুন",
+  "Platters & Starters": "প্ল্যাটার ও স্টার্টার",
+  "Soups & Salads": "স্যুপ ও সালাদ",
+  "Mains & Grills": "মূল খাবার ও গ্রিল",
+  "Breads & Sides": "রুটি ও সাইড ডিশ",
+  "A shareable selection of savoury bites.": "ভাগ করে খাওয়ার উপযোগী বিভিন্ন মজাদার খাবারের আয়োজন।",
+  "Crispy chicken strips served as a starter.": "স্টার্টার হিসেবে পরিবেশিত মচমচে চিকেন স্ট্রিপস।",
+  "Chicken wings tossed in a tangy sauce.": "টক-মিষ্টি সসে মাখানো চিকেন উইংস।",
+  "A warm seasonal soup prepared fresh.": "তাজা উপকরণে তৈরি গরম মৌসুমি স্যুপ।",
+  "A comforting soup with seafood flavours.": "সামুদ্রিক খাবারের স্বাদযুক্ত স্যুপ।",
+  "Creamy mushroom soup with a smooth finish.": "মসৃণ স্বাদের ক্রিমি মাশরুম স্যুপ।",
+  "Chicken and cashew nuts with fresh salad greens.": "তাজা সালাদ পাতার সঙ্গে চিকেন ও কাজুবাদাম।",
+  "Battered fish served with crisp fries.": "মচমচে ফ্রাইয়ের সঙ্গে ব্যাটার-ভাজা মাছ।",
+  "Grilled fish with a lightly smoky finish.": "হালকা ধোঁয়াটে স্বাদের গ্রিল করা মাছ।",
+  "Grilled chicken finished with barbecue sauce.": "বারবিকিউ সসে পরিবেশিত গ্রিলড চিকেন।",
+  "Tender chicken kebab with mild seasoning.": "হালকা মসলায় তৈরি নরম চিকেন কাবাব।",
+  "Chicken tossed in a gently spicy sauce.": "হালকা ঝাল সসে মাখানো চিকেন।",
+  "Wok-fried rice with egg and vegetables.": "ডিম ও সবজি দিয়ে তৈরি ফ্রাইড রাইস।",
+  "Soft naan brushed with butter.": "মাখন মাখানো নরম নান।",
+  "Naan topped with garlic and herbs.": "রসুন ও হার্বস দেওয়া নান।",
+  "Thin, soft flatbread.": "পাতলা ও নরম রুটি।",
+  "Crisp cheese sticks with a soft centre.": "বাইরে মচমচে, ভেতরে নরম চিজ স্টিকস।"
+});
+
 const EN_TO_BN = new Map(Object.entries(PAIRS));
 const BN_TO_EN = new Map(Object.entries(PAIRS).map(([en,bn])=>[bn,en]));
 let currentLanguage = "en";
