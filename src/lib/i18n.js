@@ -53,6 +53,11 @@ Object.assign(PAIRS,{
 
 Object.assign(PAIRS, {
   "Our garden": "আমাদের বাগান",
+  "Menu": "মেনু",
+  "Website by": "ওয়েবসাইট তৈরি করেছে",
+  "· WhatsApp": "· হোয়াটসঅ্যাপ",
+  "number to be added": "নম্বর যোগ করা হবে",
+  "Website sample for owner review. Menu, prices and booking operations require cafe approval before launch.": "মালিকের পর্যালোচনার জন্য ওয়েবসাইটের নমুনা। চালুর আগে মেনু, দাম ও বুকিং প্রক্রিয়ায় ক্যাফের অনুমোদন প্রয়োজন।",
   "Gallery": "গ্যালারি",
   "On the 300ft road, near the Purbachal cricket stadium.": "৩০০ ফিট সড়কে, পূর্বাচল ক্রিকেট স্টেডিয়ামের কাছে।",
   "Cafe photo coming soon": "ছবি শীঘ্রই আসছে",
