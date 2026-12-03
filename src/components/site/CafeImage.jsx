@@ -23,10 +23,10 @@ export default function CafeImage({ slot, className = "", priority = false }) {
     window.addEventListener("raindrop-language-change", read);
     return () => window.removeEventListener("raindrop-language-change", read);
   }, []);
-  const [alt] = DETAILS[slot] || ["Raindrop Garden Cafe photo"];
+  const [alt, angle] = DETAILS[slot] || ["Raindrop Garden Cafe photo", 145];
   const src = failed ? CAFE_IMAGE_PLACEHOLDER : CAFE_IMAGE_PATHS[slot];
   return (
-    <div className={`relative h-full w-full overflow-hidden bg-gradient-to-br from-[#123c2c] via-[#527b64] to-[#a6bba2] ${className}`}>
+    <div className={`relative h-full w-full overflow-hidden ${className}`} style={{ backgroundImage: `linear-gradient(${angle}deg, #123c2c 0%, #527b64 54%, #a6bba2 100%)` }}>
       <img
         src={src}
         alt={alt}
