@@ -33,5 +33,41 @@ const BROWSER_PREBUNDLE = [
 export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
+  build: {
+    rolldownOptions: {
+      output: {
+        strictExecutionOrder: true,
+        codeSplitting: {
+          groups: [
+            {
+              name: "react-vendor",
+              test: /node_modules[\\/](?:react|react-dom|scheduler)[\\/]/,
+              maxSize: 250000,
+              priority: 30,
+            },
+            {
+              name: "tanstack-vendor",
+              test: /node_modules[\\/]@tanstack[\\/]/,
+              maxSize: 250000,
+              priority: 20,
+            },
+            {
+              name: "ui-vendor",
+              test: /node_modules[\\/](?:framer-motion|lucide-react|@radix-ui)[\\/]/,
+              maxSize: 250000,
+              priority: 15,
+            },
+            {
+              name: "vendor",
+              test: /node_modules[\\/]/,
+              minSize: 30000,
+              maxSize: 250000,
+              priority: 10,
+            },
+          ],
+        },
+      },
+    },
+  },
   plugins: [tanstackStart({ srcDirectory: "src" }), nitro(), react()],
 });
