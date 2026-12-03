@@ -500,6 +500,21 @@ Object.assign(PAIRS, {
   "The enquiry could not be saved online. Please send it directly through WhatsApp.": "অনুরোধটি অনলাইনে সংরক্ষণ করা যায়নি। সরাসরি হোয়াটসঅ্যাপে পাঠান।",
 });
 
+
+Object.assign(PAIRS, {
+  "birthday": "জন্মদিন",
+  "anniversary": "বিবাহবার্ষিকী",
+  "family gathering": "পারিবারিক আয়োজন",
+  "corporate dinner": "কর্পোরেট ডিনার",
+  "other celebration": "অন্যান্য আয়োজন",
+  " enquiry has been saved. The cafe team must confirm the date, capacity and arrangements. Send the details to the cafe on WhatsApp for a prompt response.": " অনুরোধটি সংরক্ষিত হয়েছে। তারিখ, ধারণক্ষমতা ও আয়োজন ক্যাফে নিশ্চিত করবে। দ্রুত উত্তর পেতে বিস্তারিত হোয়াটসঅ্যাপে পাঠান।",
+  "The cafe team must confirm the date, capacity and arrangements.": "তারিখ, ধারণক্ষমতা ও আয়োজন ক্যাফে নিশ্চিত করবে।",
+  "Send the details to the cafe on WhatsApp for a prompt response.": "দ্রুত উত্তর পেতে বিস্তারিত হোয়াটসঅ্যাপে ক্যাফেকে পাঠান।",
+  "Preferred time, seating, decorations or special requests...": "পছন্দের সময়, বসার জায়গা, সাজসজ্জা বা বিশেষ অনুরোধ লিখুন...",
+  "Sending": "পাঠানো হচ্ছে",
+  "Map showing Raindrop Garden Cafe search location in Purbachal": "পূর্বাচলে রেইনড্রপ গার্ডেন ক্যাফের অবস্থান দেখানো মানচিত্র",
+});
+
 const EN_TO_BN = new Map(Object.entries(PAIRS));
 const BN_TO_EN = new Map(Object.entries(PAIRS).map(([en,bn])=>[bn,en]));
 let currentLanguage = "en";
@@ -515,6 +530,6 @@ export function applyLanguage(language, root = document.body) {
   document.documentElement.lang = currentLanguage;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(node) { return node.parentElement?.closest("script,style,noscript") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
   let node; while ((node = walker.nextNode())) translateNode(node, currentLanguage);
-  root.querySelectorAll("input[placeholder],textarea[placeholder],button[aria-label],a[aria-label],img[alt]").forEach((el) => { for (const attr of ["placeholder","aria-label","alt"]) { const value=el.getAttribute(attr); if(!value) continue; const dict=currentLanguage === "bn" ? EN_TO_BN : BN_TO_EN; if(dict.has(value)) el.setAttribute(attr,dict.get(value)); } });
+  root.querySelectorAll("input[placeholder],textarea[placeholder],button[aria-label],a[aria-label],img[alt],iframe[title]").forEach((el) => { for (const attr of ["placeholder","aria-label","alt","title"]) { const value=el.getAttribute(attr); if(!value) continue; const dict=currentLanguage === "bn" ? EN_TO_BN : BN_TO_EN; if(dict.has(value)) el.setAttribute(attr,dict.get(value)); } });
 }
 export function getLanguage() { return currentLanguage; }
