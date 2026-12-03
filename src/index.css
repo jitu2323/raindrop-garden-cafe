@@ -348,3 +348,20 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Respect reduced-motion preferences across Framer Motion and CSS animations. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Prevent fixed action controls from obscuring content on small screens. */
+@media (max-width: 640px) {
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  input, select, textarea, button, a { scroll-margin-bottom: 5rem; }
+}
