@@ -27,9 +27,20 @@ function DashboardPage() {
   }
   function exportCsv() {
     const rows = [["Name","Phone","Email","Date","Time","Guests","Status","Notes"], ...visible.map((r) => [r.guest_name,r.phone,r.email,r.date,r.time,r.party_size,r.status,r.notes])];
-    const csv = rows.map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const safeCell = (value) => {
+      let text = String(value ?? "");
+      if (/^\s*[=+\-@]/.test(text)) text = `'${text}`;
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+    const csv = rows.map((row) => row.map(safeCell).join(",")).join("\n");
     const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
-    const a = document.createElement("a"); a.href = url; a.download = "raindrop-reservations.csv"; a.click(); URL.revokeObjectURL(url);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "raindrop-reservations.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   if (!isCafeAdmin) return <main className="flex min-h-screen items-center justify-center px-6 py-20"><div className="royal-panel w-full max-w-lg p-8 text-center"><p className="eyebrow">Restricted workspace</p><h1 className="mt-5 font-display text-3xl">Cafe admin access required.</h1><p className="mt-4 text-sm leading-relaxed text-muted-foreground">This workspace is limited to authorised Raindrop Garden Cafe staff accounts with the admin role. Ask the app administrator to grant access.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><Link to="/" className="btn-ghost">Back to website</Link><button type="button" onClick={() => logout()} className="btn-primary"><LogOut className="h-4 w-4" /> Sign out</button></div></div></main>;
