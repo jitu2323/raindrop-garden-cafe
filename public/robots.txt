@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /dashboard
-Disallow: /dashboard/
-Disallow: /api/dashboard
-Disallow: /api/dashboard/
