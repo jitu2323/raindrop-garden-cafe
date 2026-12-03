@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { MotionConfig, useReducedMotion } from "framer-motion";
 import { Outlet } from "@tanstack/react-router";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
@@ -15,6 +16,8 @@ function readLanguage() {
 }
 
 export default function SiteLayout() {
+  const prefersReducedMotion = useReducedMotion();
+
   useEffect(() => {
     applyLanguage(readLanguage());
     const onLanguage = (event) => applyLanguage(event.detail);
@@ -32,12 +35,14 @@ export default function SiteLayout() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-background">
-      <Preloader />
-      <RainOverlay />
-      <SiteHeader />
-      <main className="relative z-10"><Outlet /></main>
-      <SiteFooter />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-background">
+        {!prefersReducedMotion && <Preloader />}
+        {!prefersReducedMotion && <RainOverlay />}
+        <SiteHeader />
+        <main className="relative z-10"><Outlet /></main>
+        <SiteFooter />
+      </div>
+    </MotionConfig>
   );
 }
