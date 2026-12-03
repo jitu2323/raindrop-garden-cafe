@@ -16,7 +16,8 @@ export default [
     plugins: { "react-hooks": pluginReactHooks },
     rules: {
       "react-hooks/rules-of-hooks": "error",
-      "no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+      // JSX component identifiers are capitalized; core ESLint does not count JSX tags as variable references.
+      "no-unused-vars": ["warn", { argsIgnorePattern: "^_|^[A-Z]", varsIgnorePattern: "^_|^[A-Z]" }],
     },
   },
 ];
