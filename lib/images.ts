@@ -1,6 +1,5 @@
 // Sample assets are stored in /public/images as optimized WebP files.
 // Replace with owner-approved photo.
-// Replace with owner-approved photo.
 export const CAFE_IMAGE_FILES = {
   hero: "hero.webp", // 1536x1024
   // Replace with owner-approved photo.
@@ -23,4 +22,5 @@ export const CAFE_IMAGE_PATHS: Record<CafeImageSlot, string> = Object.fromEntrie
   Object.entries(CAFE_IMAGE_FILES).map(([slot, file]) => [slot, `/images/${file}`]),
 ) as Record<CafeImageSlot, string>;
 
-export const CAFE_IMAGE_PLACEHOLDER = "/images/cafe-photo-placeholder.svg";
+// Use an existing local WebP if a requested sample asset fails to load.
+export const CAFE_IMAGE_PLACEHOLDER = "/images/about.webp";
