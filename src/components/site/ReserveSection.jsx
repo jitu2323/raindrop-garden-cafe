@@ -12,8 +12,7 @@ export default function ReserveSection() {
             Keep a table for the evening.
           </h2>
           <p className="mt-7 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Tell us when you are coming and how many are joining. Garden tables go first on weekends, so
-            it helps to ask a day ahead.
+            Share your preferred date, time and group size. The cafe team will contact you to confirm availability and any special arrangements.
           </p>
 
           <div className="mt-10 space-y-3 text-sm text-muted-foreground">
