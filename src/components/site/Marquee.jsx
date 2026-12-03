@@ -1,10 +1,10 @@
 const ITEMS = [
   "Garden courtyard",
-  "Water fountain",
-  "Burgers · pasta · platters",
-  "Thick shakes & coffee",
-  "Neon after dark",
-  "Open till midnight",
+  "Outdoor seating",
+  "Warm evening lights",
+  "Private event enquiries",
+  "Purbachal Sector 1",
+  "Open daily until midnight",
 ];
 
 export default function Marquee() {
