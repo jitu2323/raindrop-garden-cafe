@@ -18,8 +18,7 @@ export default function StorySection() {
             <CafeImage slot="about" className="block h-full w-full" />
           </div>
           <div className="royal-panel pointer-events-none absolute -bottom-7 left-6 z-20 px-6 py-5 md:left-10">
-            <p className="font-display text-2xl">Sector 1</p>
-            <p className="mt-1 text-[0.56rem] uppercase tracking-[0.3em] text-muted-foreground">Purbachal · Dhaka</p>
+            <p className="whitespace-nowrap font-display text-xl">Sector 1 · Purbachal · Dhaka</p>
           </div>
         </TiltCard>
 
