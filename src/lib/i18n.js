@@ -46,6 +46,7 @@ Object.assign(PAIRS,{
  "The cafe team will confirm availability.":"ক্যাফের টিম প্রাপ্যতা নিশ্চিত করবে।","Send enquiry on WhatsApp":"হোয়াটসঅ্যাপে অনুরোধ পাঠান","Notify the cafe on WhatsApp":"হোয়াটসঅ্যাপে ক্যাফেকে জানান","View site":"ওয়েবসাইট দেখুন","QR menu":"কিউআর মেনু","Private events":"ব্যক্তিগত আয়োজন","The Table":"খাবারের আয়োজন","Scan · Browse · Enjoy":"স্ক্যান · দেখুন · উপভোগ করুন","Take the menu to every table.":"প্রতিটি টেবিলে থাকুক ডিজিটাল মেনু।","Open QR menu":"কিউআর মেনু খুলুন","Digital menu page":"ডিজিটাল মেনু পেজ","Print page":"পেজ প্রিন্ট করুন"
 });
 
+Object.assign(PAIRS,{"Scan to open the digital menu":"ডিজিটাল মেনু খুলতে স্ক্যান করুন","Sample":"নমুনা"});
 const EN_TO_BN = new Map(Object.entries(PAIRS));
 const BN_TO_EN = new Map(Object.entries(PAIRS).map(([en,bn])=>[bn,en]));
 let currentLanguage = "en";
