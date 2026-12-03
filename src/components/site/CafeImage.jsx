@@ -1,0 +1,48 @@
+import { useEffect, useState } from "react";
+import { CAFE_IMAGE_PATHS, CAFE_IMAGE_PLACEHOLDER } from "../../../lib/images.ts";
+
+const DETAILS = {
+  hero: ["Raindrop Garden Cafe garden photo", "from-[145deg]"],
+  about: ["Raindrop Garden Cafe outdoor setting photo", "from-[125deg]"],
+  food: ["Raindrop Garden Cafe food photo", "from-[165deg]"],
+  "gallery-1": ["Raindrop Garden Cafe garden gallery photo", "from-[110deg]"],
+  "gallery-2": ["Raindrop Garden Cafe seating gallery photo", "from-[135deg]"],
+  "gallery-3": ["Raindrop Garden Cafe dining gallery photo", "from-[155deg]"],
+  "gallery-4": ["Raindrop Garden Cafe cafe gallery photo", "from-[175deg]"],
+};
+
+export default function CafeImage({ slot, className = "", priority = false }) {
+  const [failed, setFailed] = useState(false);
+  const [language, setLanguage] = useState("en");
+  useEffect(() => {
+    const read = () => {
+      try { setLanguage(window.localStorage.getItem("raindrop-language") === "bn" ? "bn" : "en"); }
+      catch { setLanguage("en"); }
+    };
+    read();
+    window.addEventListener("raindrop-language-change", read);
+    return () => window.removeEventListener("raindrop-language-change", read);
+  }, []);
+  const [alt] = DETAILS[slot] || ["Raindrop Garden Cafe photo"];
+  const src = failed ? CAFE_IMAGE_PLACEHOLDER : CAFE_IMAGE_PATHS[slot];
+  return (
+    <div className={`relative h-full w-full overflow-hidden bg-gradient-to-br from-[#123c2c] via-[#527b64] to-[#a6bba2] ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        width={slot === "hero" ? 1600 : 1200}
+        height={slot === "hero" ? 900 : 800}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        onError={() => { if (!failed) setFailed(true); }}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      {failed && <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-br from-[#123c2c]/35 via-[#527b64]/20 to-[#a6bba2]/30 p-5">
+        <span className="rounded-full border border-white/25 bg-black/20 px-3 py-2 text-[0.62rem] tracking-[0.18em] text-white/90 backdrop-blur-sm">
+          {language === "bn" ? "ছবি শীঘ্রই আসছে" : "Cafe photo coming soon"}
+        </span>
+      </div>}
+    </div>
+  );
+}
