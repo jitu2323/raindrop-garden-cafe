@@ -50,7 +50,7 @@ export default function Hero() {
           </motion.div>
           <motion.dl variants={fadeUp} className="mt-14 grid max-w-xl gap-x-10 gap-y-6 border-t border-primary/15 pt-7 sm:grid-cols-3">
             <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-muted-foreground">Setting</dt><dd className="mt-2 text-sm">Garden courtyard</dd></div>
-            <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-muted-foreground">Dining</dt><dd className="mt-2 text-sm">Burgers · pasta · platters</dd></div>
+            <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-muted-foreground">Dining</dt><dd className="mt-2 text-sm">Soups · platters · mains</dd></div>
             <div><dt className="text-[0.58rem] uppercase tracking-[0.3em] text-muted-foreground">Experience</dt><dd className="mt-2 text-sm">Day to late evening</dd></div>
           </motion.dl>
         </motion.div>
