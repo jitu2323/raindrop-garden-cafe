@@ -5,7 +5,7 @@ import TiltCard from "./TiltCard";
 const NOTES = [
   { number: "01", title: "Garden courtyard", body: "Outdoor seating arranged around trees, warm lights and rustic wooden furniture." },
   { number: "02", title: "Evenings outdoors", body: "A relaxed setting for conversations and time together after dark." },
-  { number: "03", title: "Open till midnight", body: "Please call the cafe to confirm today's opening hours before visiting." },
+  { number: "03", title: "Evenings in the garden", body: "Please call the cafe to confirm opening hours before visiting." },
 ];
 
 export default function StorySection() {
