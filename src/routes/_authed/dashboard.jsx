@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/AuthContext";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import ReservationsTable from "@/components/dashboard/ReservationsTable";
 
-export const Route = createFileRoute("/_authed/dashboard")({ ssr: false, head: () => ({ meta: [{ title: "Owner dashboard · Raindrop Garden Cafe" }] }), component: DashboardPage });
+export const Route = createFileRoute("/_authed/dashboard")({ ssr: false, head: () => ({ meta: [{ title: "Owner dashboard · Raindrop Garden Cafe" }, { name: "robots", content: "noindex, nofollow, noarchive" }] }), component: DashboardPage });
 
 function DashboardPage() {
   const { user, logout } = useAuth();
