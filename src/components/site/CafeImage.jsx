@@ -71,7 +71,7 @@ export default function CafeImage({ slot, className = "", priority = false }) {
         onError={useFallback}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      {!isFallback && (
+      {true && (
         <span className="absolute bottom-3 left-3 z-10 rounded bg-black/45 px-2 py-1 text-[11px] font-medium leading-none text-white/90">
           Sample image
         </span>
