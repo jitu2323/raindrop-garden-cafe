@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { CAFE_IMAGE_PATHS, CAFE_IMAGE_PLACEHOLDER } from "../../../lib/images.ts";
 
 const DETAILS = {
-  hero: ["Raindrop Garden Cafe garden photo", "from-[145deg]"],
-  about: ["Raindrop Garden Cafe outdoor setting photo", "from-[125deg]"],
-  food: ["Raindrop Garden Cafe food photo", "from-[165deg]"],
-  "gallery-1": ["Raindrop Garden Cafe garden gallery photo", "from-[110deg]"],
-  "gallery-2": ["Raindrop Garden Cafe seating gallery photo", "from-[135deg]"],
-  "gallery-3": ["Raindrop Garden Cafe dining gallery photo", "from-[155deg]"],
-  "gallery-4": ["Raindrop Garden Cafe cafe gallery photo", "from-[175deg]"],
+  hero: ["Raindrop Garden Cafe garden photo", 145],
+  about: ["Raindrop Garden Cafe outdoor setting photo", 125],
+  food: ["Raindrop Garden Cafe food photo", 165],
+  "gallery-1": ["Raindrop Garden Cafe garden gallery photo", 110],
+  "gallery-2": ["Raindrop Garden Cafe seating gallery photo", 135],
+  "gallery-3": ["Raindrop Garden Cafe dining gallery photo", 155],
+  "gallery-4": ["Raindrop Garden Cafe cafe gallery photo", 175],
 };
 
 export default function CafeImage({ slot, className = "", priority = false }) {
