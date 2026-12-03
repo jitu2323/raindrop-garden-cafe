@@ -17,7 +17,7 @@ export default [
     rules: {
       "react-hooks/rules-of-hooks": "error",
       // JSX component identifiers are capitalized; core ESLint does not count JSX tags as variable references.
-      "no-unused-vars": ["warn", { argsIgnorePattern: "^_|^[A-Z]", varsIgnorePattern: "^_|^[A-Z]" }],
+      "no-unused-vars": ["warn", { argsIgnorePattern: "^_|^[A-Z]", varsIgnorePattern: "^_|^[A-Z]|^motion$" }],
     },
   },
 ];
